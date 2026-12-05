@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Single-page waitlist. No sitemap is published until the academy's
+# production domain is confirmed.
