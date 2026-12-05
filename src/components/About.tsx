@@ -1,5 +1,6 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { about } from "../content/site";
+import { BrandMark } from "./Logo";
 import { Reveal } from "./Reveal";
 
 export function About() {
@@ -50,9 +51,12 @@ export function About() {
                 </p>
                 <div className="mt-5 h-px w-12 bg-gold" aria-hidden="true" />
               </div>
-              <p className="body-lg max-w-[38rem] text-ink-soft md:col-span-8">
+              <p className="body-lg max-w-[38rem] text-ink-soft md:col-span-6">
                 {about.definition.meaning}
               </p>
+              <div className="hidden md:col-span-2 md:flex md:justify-end">
+                <BrandMark className="h-24 w-24 text-ink lg:h-28 lg:w-28" />
+              </div>
             </div>
           </div>
         </Reveal>

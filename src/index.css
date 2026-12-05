@@ -613,8 +613,8 @@ dd {
 .hero-title {
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: clamp(3rem, 6.4vw, 7rem);
-  line-height: 0.88;
+  font-size: clamp(2.6rem, 5.2vw, 5.75rem);
+  line-height: 0.9;
   letter-spacing: -0.045em;
   text-wrap: normal;
 }
@@ -1759,7 +1759,13 @@ dd {
   width: 100%;
   background: transparent;
   border: 0;
-  padding: 0;
+  padding-block: 1.6rem;
+}
+
+@media (min-width: 768px) {
+  .ledger-toggle {
+    padding-block: 2rem;
+  }
 }
 
 .ledger-toggle:focus-visible {

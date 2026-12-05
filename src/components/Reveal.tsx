@@ -65,6 +65,25 @@ export function Reveal({
                       visible: { opacity: 1, y: 0 },
                     };
 
+  const transition = { duration: 0.85, delay, ease: [0.16, 1, 0.3, 1] as const };
+
+  // A fully clipped element never registers as in view, so the mask is
+  // animated on an inner element while the unclipped wrapper is observed.
+  if (variant === "mask") {
+    return (
+      <motion.div
+        className={className}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once, amount }}
+      >
+        <motion.div variants={variants} transition={transition}>
+          {children}
+        </motion.div>
+      </motion.div>
+    );
+  }
+
   return (
     <motion.div
       className={className}
