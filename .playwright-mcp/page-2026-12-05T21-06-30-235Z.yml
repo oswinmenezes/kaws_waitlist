@@ -1,0 +1,348 @@
+- generic [ref=f21e2]:
+  - link "Skip to content" [ref=f21e3] [cursor=pointer]:
+    - /url: "#main"
+  - banner [ref=f21e4]:
+    - generic [ref=f21e5]:
+      - link "KAWS ACADEMY" [ref=f21e6] [cursor=pointer]:
+        - /url: "#top"
+        - generic [ref=f21e13]:
+          - strong [ref=f21e14]: KAWS
+          - generic [ref=f21e15]: Academy
+      - link "Join the waitlist" [ref=f21e16] [cursor=pointer]:
+        - /url: "#waitlist"
+  - generic "Waitlist notice" [ref=f21e21]:
+    - generic [ref=f21e22]:
+      - generic [ref=f21e23]:
+        - generic [ref=f21e24]: Founding cohort opens in 2026
+        - generic [ref=f21e27]: 271+ people already on the waitlist
+        - generic [ref=f21e30]: Taught by Siddarth Shenoy
+        - link "Join the waitlist" [ref=f21e35] [cursor=pointer]:
+          - /url: "#waitlist"
+        - generic [ref=f21e39]: Founding cohort opens in 2026
+        - generic [ref=f21e42]: 271+ people already on the waitlist
+        - generic [ref=f21e45]: Taught by Siddarth Shenoy
+        - link "Join the waitlist" [ref=f21e50] [cursor=pointer]:
+          - /url: "#waitlist"
+        - generic [ref=f21e54]: Founding cohort opens in 2026
+        - generic [ref=f21e57]: 271+ people already on the waitlist
+        - generic [ref=f21e60]: Taught by Siddarth Shenoy
+        - link "Join the waitlist" [ref=f21e65] [cursor=pointer]:
+          - /url: "#waitlist"
+        - generic [ref=f21e69]: Founding cohort opens in 2026
+        - generic [ref=f21e72]: 271+ people already on the waitlist
+        - generic [ref=f21e75]: Taught by Siddarth Shenoy
+        - link "Join the waitlist" [ref=f21e80] [cursor=pointer]:
+          - /url: "#waitlist"
+      - generic [aria-hidden] [ref=f21e84]:
+        - generic [ref=f21e85]: Founding cohort opens in 2026
+        - generic [ref=f21e88]: 271+ people already on the waitlist
+        - generic [ref=f21e91]: Taught by Siddarth Shenoy
+        - link [ref=f21e96] [cursor=pointer]:
+          - /url: "#waitlist"
+          - text: Join the waitlist
+        - generic [ref=f21e100]: Founding cohort opens in 2026
+        - generic [ref=f21e103]: 271+ people already on the waitlist
+        - generic [ref=f21e106]: Taught by Siddarth Shenoy
+        - link [ref=f21e111] [cursor=pointer]:
+          - /url: "#waitlist"
+          - text: Join the waitlist
+        - generic [ref=f21e115]: Founding cohort opens in 2026
+        - generic [ref=f21e118]: 271+ people already on the waitlist
+        - generic [ref=f21e121]: Taught by Siddarth Shenoy
+        - link [ref=f21e126] [cursor=pointer]:
+          - /url: "#waitlist"
+          - text: Join the waitlist
+        - generic [ref=f21e130]: Founding cohort opens in 2026
+        - generic [ref=f21e133]: 271+ people already on the waitlist
+        - generic [ref=f21e136]: Taught by Siddarth Shenoy
+        - link [ref=f21e141] [cursor=pointer]:
+          - /url: "#waitlist"
+          - text: Join the waitlist
+  - main [ref=f21e145]:
+    - generic [ref=f21e146]:
+      - generic [ref=f21e147]:
+        - generic [ref=f21e149]:
+          - heading "Learn financial crime compliance by doing it." [level=1] [ref=f21e150]:
+            - generic [ref=f21e151]: Learn financial
+            - generic [ref=f21e153]: crime compliance
+            - generic [ref=f21e155]: by doing it.
+          - paragraph [ref=f21e157]: Self-paced courses in KYC, AML and sanctions, a simulation lab for alert investigations and SAR drafting, a live certification, and career support to help you land the role.
+          - generic [ref=f21e158]:
+            - link "Join the waitlist" [ref=f21e159] [cursor=pointer]:
+              - /url: "#waitlist"
+            - link "Explore the academy" [ref=f21e163] [cursor=pointer]:
+              - /url: "#academy"
+        - generic [ref=f21e175]:
+          - generic [ref=f21e187]:
+            - img [ref=f21e189]:
+              - generic [ref=f21e190]:
+                - generic [ref=f21e331]: KAWS ACADEMY · FOUNDING REGISTER
+                - generic [ref=f21e332]: FINANCIAL CRIME COMPLIANCE · EST. 2026
+                - generic [ref=f21e334]: FOUNDING COHORT
+                - generic [ref=f21e335]: KAWS
+                - generic [ref=f21e336]: EST. 2026
+            - paragraph [ref=f21e339]: KAWS Academy
+            - paragraph [ref=f21e341]: Learning, practice, certification and careers in financial crime compliance.
+          - generic [ref=f21e351]:
+            - paragraph [ref=f21e352]: What we do
+            - paragraph [ref=f21e354]: We train people for financial crime compliance work, from first principles to job-ready practice.
+            - paragraph [ref=f21e355]: Courses, simulations, certification and career support, in one place.
+      - generic "Subjects taught" [ref=f21e356]:
+        - generic [ref=f21e357]:
+          - list [ref=f21e358]:
+            - listitem [ref=f21e359]: KYC
+            - listitem [ref=f21e361]: AML
+            - listitem [ref=f21e363]: CDD and EDD
+            - listitem [ref=f21e365]: Sanctions
+            - listitem [ref=f21e367]: Transaction monitoring
+            - listitem [ref=f21e369]: SAR drafting
+            - listitem [ref=f21e371]: UBO mapping
+            - listitem [ref=f21e373]: KYC
+            - listitem [ref=f21e375]: AML
+            - listitem [ref=f21e377]: CDD and EDD
+            - listitem [ref=f21e379]: Sanctions
+            - listitem [ref=f21e381]: Transaction monitoring
+            - listitem [ref=f21e383]: SAR drafting
+            - listitem [ref=f21e385]: UBO mapping
+          - list [aria-hidden] [ref=f21e387]:
+            - listitem [ref=f21e388]: KYC
+            - listitem [ref=f21e390]: AML
+            - listitem [ref=f21e392]: CDD and EDD
+            - listitem [ref=f21e394]: Sanctions
+            - listitem [ref=f21e396]: Transaction monitoring
+            - listitem [ref=f21e398]: SAR drafting
+            - listitem [ref=f21e400]: UBO mapping
+            - listitem [ref=f21e402]: KYC
+            - listitem [ref=f21e404]: AML
+            - listitem [ref=f21e406]: CDD and EDD
+            - listitem [ref=f21e408]: Sanctions
+            - listitem [ref=f21e410]: Transaction monitoring
+            - listitem [ref=f21e412]: SAR drafting
+            - listitem [ref=f21e414]: UBO mapping
+    - generic [ref=f21e416]:
+      - generic [aria-hidden]:
+        - generic [aria-hidden]: K
+      - generic [ref=f21e417]:
+        - generic [ref=f21e418]:
+          - heading "A financial crime compliance academy, built around practice." [level=2] [ref=f21e420]:
+            - generic [ref=f21e421]:
+              - generic [ref=f21e422]: A
+              - generic [ref=f21e424]: financial
+              - generic [ref=f21e426]: crime
+              - generic [ref=f21e428]: compliance
+              - generic [ref=f21e430]: academy,
+              - generic [ref=f21e432]: built
+              - generic [ref=f21e434]: around
+              - generic [ref=f21e436]: practice.
+          - generic [ref=f21e438]:
+            - paragraph [ref=f21e440]: "KAWS Academy trains the people who keep the record straight: the analyst reviewing an alert, the investigator tracing an owner, the student preparing for a first role."
+            - generic [ref=f21e441]:
+              - paragraph [ref=f21e443]: Learning runs in levels, from self-paced courses and micro-modules to a 30-hour live certification. Between them sits a simulation lab where you investigate alerts, draft SARs and map beneficial owners, so the skill is practised, not just read about.
+              - paragraph [ref=f21e445]: Assessments lead to certificates with unique IDs that anyone can verify. The Career Accelerator helps turn the training into a role, Insights keeps you current on regulation, FATF developments, sanctions and enforcement, and organisations can book the same training for their teams.
+        - generic [ref=f21e449]:
+          - paragraph [ref=f21e451]: KAWS Academy
+          - paragraph [ref=f21e453]: "A financial crime compliance academy: learning, practical simulations, professional certification and career development, in one place."
+        - generic [ref=f21e460]:
+          - paragraph [ref=f21e465]: The work is a craft.
+          - paragraph [ref=f21e471]: Access should not depend on an employer's budget.
+          - paragraph [ref=f21e477]: Judgment is the qualification.
+    - generic [ref=f21e479]:
+      - generic [aria-hidden]:
+        - generic [aria-hidden]: P
+      - generic [ref=f21e480]:
+        - generic [ref=f21e481]:
+          - heading "Six ways in to the work." [level=2] [ref=f21e483]:
+            - generic [ref=f21e484]:
+              - generic [ref=f21e485]: Six
+              - generic [ref=f21e487]: ways
+              - generic [ref=f21e489]: in
+              - generic [ref=f21e491]: to
+              - generic [ref=f21e493]: the
+              - generic [ref=f21e495]: work.
+          - paragraph [ref=f21e499]: KAWS Academy is built on six programs, from the first module to the first interview.
+        - generic [ref=f21e500]:
+          - generic [ref=f21e502]:
+            - article [ref=f21e504]:
+              - button "01 Self-paced FCC programs Online courses, micro-modules and certifications you take at your own pace, around a full-time job." [expanded] [ref=f21e505] [cursor=pointer]:
+                - generic [ref=f21e506]: "01"
+                - generic [ref=f21e507]:
+                  - generic [ref=f21e508]: Self-paced FCC programs
+                  - generic [ref=f21e509]: Online courses, micro-modules and certifications you take at your own pace, around a full-time job.
+              - generic [ref=f21e512]:
+                - paragraph [ref=f21e513]: KYC
+                - paragraph [ref=f21e515]: AML
+                - paragraph [ref=f21e517]: CDD and EDD
+                - paragraph [ref=f21e519]: Sanctions
+                - paragraph [ref=f21e521]: Transaction monitoring
+            - article [ref=f21e524]:
+              - button "02 Simulation Lab Practise on realistic cases before you meet them on the job." [ref=f21e525] [cursor=pointer]:
+                - generic [ref=f21e526]: "02"
+                - generic [ref=f21e527]:
+                  - generic [ref=f21e528]: Simulation Lab
+                  - generic [ref=f21e529]: Practise on realistic cases before you meet them on the job.
+            - article [ref=f21e532]:
+              - 'button "03 CGKAA live program Certified Global KYC AML Analyst: a 30-hour, instructor-led program." [ref=f21e533] [cursor=pointer]':
+                - generic [ref=f21e534]: "03"
+                - generic [ref=f21e535]:
+                  - generic [ref=f21e536]: CGKAA live program
+                  - generic [ref=f21e537]: "Certified Global KYC AML Analyst: a 30-hour, instructor-led program."
+            - article [ref=f21e540]:
+              - button "04 Certification and verification Assessments and automated certificates, each with a unique ID that anyone can verify publicly." [ref=f21e541] [cursor=pointer]:
+                - generic [ref=f21e542]: "04"
+                - generic [ref=f21e543]:
+                  - generic [ref=f21e544]: Certification and verification
+                  - generic [ref=f21e545]: Assessments and automated certificates, each with a unique ID that anyone can verify publicly.
+            - article [ref=f21e548]:
+              - button "05 Career Accelerator Support for turning the training into a role." [ref=f21e549] [cursor=pointer]:
+                - generic [ref=f21e550]: "05"
+                - generic [ref=f21e551]:
+                  - generic [ref=f21e552]: Career Accelerator
+                  - generic [ref=f21e553]: Support for turning the training into a role.
+            - article [ref=f21e556]:
+              - button "06 Corporate training Customised training for compliance teams in organisations." [ref=f21e557] [cursor=pointer]:
+                - generic [ref=f21e558]: "06"
+                - generic [ref=f21e559]:
+                  - generic [ref=f21e560]: Corporate training
+                  - generic [ref=f21e561]: Customised training for compliance teams in organisations.
+          - complementary [ref=f21e563]:
+            - generic [ref=f21e565]:
+              - paragraph [ref=f21e566]: Where the work leads
+              - list [ref=f21e567]:
+                - listitem [ref=f21e568]: Anti-Money Laundering Specialist
+                - listitem [ref=f21e569]: Risk Analyst
+                - listitem [ref=f21e570]: Financial Investigator
+    - generic [ref=f21e574]:
+      - generic [aria-hidden]:
+        - generic [aria-hidden]: KA
+      - generic [ref=f21e575]:
+        - generic [ref=f21e576]:
+          - heading "Built for the way this work is actually learned." [level=2] [ref=f21e578]:
+            - generic [ref=f21e579]:
+              - generic [ref=f21e580]: Built
+              - generic [ref=f21e582]: for
+              - generic [ref=f21e584]: the
+              - generic [ref=f21e586]: way
+              - generic [ref=f21e588]: this
+              - generic [ref=f21e590]: work
+              - generic [ref=f21e592]: is
+              - generic [ref=f21e594]: actually
+              - generic [ref=f21e596]: learned.
+          - paragraph [ref=f21e600]: "Compliance training is often priced for corporate budgets, built for a checkbox, or out of date by the time it ships. KAWS Academy is the alternative: practice on realistic cases, a practitioner's point of view, and a price that does not assume an employer is paying."
+        - generic [ref=f21e601]:
+          - article [ref=f21e604]:
+            - heading "Practice, not just theory" [level=3] [ref=f21e606]
+            - paragraph [ref=f21e607]: The Simulation Lab puts alerts, SARs and ownership structures in front of you before the job does.
+            - generic: "01"
+          - article [ref=f21e610]:
+            - heading "Learn your way" [level=3] [ref=f21e612]
+            - paragraph [ref=f21e613]: Self-paced courses and micro-modules around a full-time job, or the 30-hour live CGKAA program with an instructor.
+            - generic: "02"
+          - article [ref=f21e616]:
+            - heading "Proof that travels" [level=3] [ref=f21e618]
+            - paragraph [ref=f21e619]: Every certificate carries a unique ID that employers can verify publicly, and the Career Accelerator helps you put it to work.
+            - generic: "03"
+        - paragraph [ref=f21e622]: Compliance is a craft. It should be taught like one.
+    - generic [ref=f21e626]:
+      - generic [aria-hidden]:
+        - generic [aria-hidden]: K
+      - generic [ref=f21e627]:
+        - generic [ref=f21e628]:
+          - heading "The people behind the register." [level=2] [ref=f21e630]:
+            - generic [ref=f21e631]:
+              - generic [ref=f21e632]: The
+              - generic [ref=f21e634]: people
+              - generic [ref=f21e636]: behind
+              - generic [ref=f21e638]: the
+              - generic [ref=f21e640]: register.
+          - paragraph [ref=f21e644]: KAWS Academy is founded by Siddarth Shenoy and two co-founders. The co-founders’ profiles and portraits are being prepared for launch.
+        - generic [ref=f21e645]:
+          - article [ref=f21e648]:
+            - figure [ref=f21e649]:
+              - img "Siddarth Shenoy, founder of KAWS Academy, in a navy blazer" [ref=f21e650]
+            - generic [ref=f21e652]:
+              - heading "Siddarth Shenoy" [level=3] [ref=f21e653]
+              - paragraph [ref=f21e654]: Founder & Instructor
+              - paragraph [ref=f21e655]: A financial-crime compliance instructor and the founder of KAWS Academy. He holds the Globally Certified Financial Crime Compliance Investigator and International KYC Specialist (IKYCA) credentials, and has taught compliance and sold courses to working professionals.
+          - article [ref=f21e658]:
+            - figure [ref=f21e659]:
+              - generic [ref=f21e684]: C1
+            - generic [ref=f21e687]:
+              - heading "To be announced" [level=3] [ref=f21e688]
+              - paragraph [ref=f21e689]: Co-founder
+              - paragraph [ref=f21e690]: Profile and portrait to be published with the founding cohort.
+          - article [ref=f21e693]:
+            - figure [ref=f21e694]:
+              - generic [ref=f21e719]: C2
+            - generic [ref=f21e722]:
+              - heading "To be announced" [level=3] [ref=f21e723]
+              - paragraph [ref=f21e724]: Co-founder
+              - paragraph [ref=f21e725]: Profile and portrait to be published with the founding cohort.
+    - region "Put your name in the founding register." [ref=f21e726]:
+      - generic [ref=f21e728]:
+        - generic [ref=f21e729]:
+          - heading "Put your name in the founding register." [level=2] [ref=f21e730]:
+            - generic [ref=f21e731]:
+              - generic [ref=f21e732]: Put
+              - generic [ref=f21e734]: your
+              - generic [ref=f21e736]: name
+              - generic [ref=f21e738]: in
+              - generic [ref=f21e740]: the
+              - generic [ref=f21e742]: founding
+              - generic [ref=f21e744]: register.
+          - paragraph [ref=f21e747]: The first KAWS Academy programs are being prepared. Leave your details and we will write when seats open.
+          - generic [ref=f21e748]:
+            - generic [ref=f21e750]:
+              - generic [ref=f21e751]: "01"
+              - paragraph [ref=f21e752]: You leave your name and email.
+            - generic [ref=f21e754]:
+              - generic [ref=f21e755]: "02"
+              - paragraph [ref=f21e756]: We write when the first cohort opens.
+            - generic [ref=f21e758]:
+              - generic [ref=f21e759]: "03"
+              - paragraph [ref=f21e760]: You choose the program that fits.
+        - generic [ref=f21e763]:
+          - generic [ref=f21e764]:
+            - paragraph [ref=f21e765]: Get early access.
+            - paragraph [ref=f21e766]: Save your spot for the first cohort.
+          - generic [ref=f21e768]:
+            - status [ref=f21e769]
+            - generic [ref=f21e770]:
+              - text: Full name
+              - textbox "Full name" [ref=f21e771]:
+                - /placeholder: Your name
+            - generic [ref=f21e772]:
+              - text: Email address
+              - textbox "Email address" [ref=f21e773]:
+                - /placeholder: you@example.com
+            - button "Join the waitlist" [ref=f21e774] [cursor=pointer]
+  - contentinfo [ref=f21e778]:
+    - generic [ref=f21e779]:
+      - generic [ref=f21e780]:
+        - generic [ref=f21e782]:
+          - generic [ref=f21e783]: KAWS
+          - generic [ref=f21e784]: ACADEMY
+        - generic [ref=f21e785]:
+          - list [ref=f21e787]:
+            - listitem [ref=f21e788]:
+              - link "The academy" [ref=f21e789] [cursor=pointer]:
+                - /url: "#academy"
+            - listitem [ref=f21e790]:
+              - link "Programs" [ref=f21e791] [cursor=pointer]:
+                - /url: "#learning"
+            - listitem [ref=f21e792]:
+              - link "Founders" [ref=f21e793] [cursor=pointer]:
+                - /url: "#founders"
+            - listitem [ref=f21e794]:
+              - link "Join the waitlist" [ref=f21e795] [cursor=pointer]:
+                - /url: "#waitlist"
+          - list [ref=f21e797]:
+            - listitem [ref=f21e798]: LinkedIn
+            - listitem [ref=f21e799]: Instagram
+            - listitem [ref=f21e800]: YouTube
+          - generic [ref=f21e808]:
+            - strong [ref=f21e809]: KAWS
+            - generic [ref=f21e810]: Academy
+      - generic [ref=f21e811]:
+        - paragraph [ref=f21e812]: © 2026 KAWS Academy. All rights reserved.
+        - link "Back to top" [ref=f21e813] [cursor=pointer]:
+          - /url: "#top"

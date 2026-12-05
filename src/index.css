@@ -843,15 +843,18 @@ dd {
   transform: translateZ(-7px) rotate(5deg);
 }
 
+/* The ribbon lies in the gutter, under the pages, and hangs out of the
+   bottom of the book. It sits on its own plane below every page (the pages
+   rise away from the gutter), so the turning leaf never shares its depth. */
 .book3d-ribbon {
   position: absolute;
-  top: 58%;
-  left: 3%;
+  top: 72%;
+  left: calc(50% - 0.32rem);
   width: 0.65rem;
-  height: 62%;
+  height: 48%;
   background: var(--color-gold);
-  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 90%, 0 100%);
-  transform: translateZ(1px) rotate(4deg);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 88%, 0 100%);
+  transform: translateZ(-3px) rotate(7deg);
   transform-origin: top center;
 }
 

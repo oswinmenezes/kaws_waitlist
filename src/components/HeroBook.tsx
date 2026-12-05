@@ -65,6 +65,7 @@ export function HeroBook() {
 
         <div className="book3d">
           <span className="book3d-cover" />
+          <span className="book3d-ribbon" />
 
           <div className="book3d-half book3d-half--left">
             {LAYERS.map(([z, x, y, r]) => (
@@ -91,7 +92,6 @@ export function HeroBook() {
             ))}
             <span className="book3d-stray" />
             <Page page={turning ? next.right : current.right} side="right" />
-            <span className="book3d-ribbon" />
           </div>
 
           {turning ? (
