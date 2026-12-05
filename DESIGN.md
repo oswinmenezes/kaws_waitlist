@@ -111,12 +111,19 @@ Framer Motion handles:
 - hero book page turns: a 3D leaf lifting off the right stack and landing on
   the left, every ~4s, paused on hover; no controls (it is decoration),
 - scroll reveals for section content,
+- section headings rise in word by word, with a gold full stop (`WordsReveal`
+  in `Motion.tsx`),
+- section top rules draw in left to right; outline letters and guilloche
+  rosettes drift (rosettes also turn slightly) as their section scrolls past
+  (`SectionRule`, `Parallax`),
+- cards (beliefs, why, founders) tilt toward the mouse in 3D and lift on hover
+  (`TiltCard`; mouse only),
 - expand/collapse of syllabus rows,
 - waitlist state transitions.
 
 Motion is short, eased, and never continuous except the seal’s slow rotation.
 `prefers-reduced-motion` removes transforms, the seal spin, and smooth scrolling,
-and reveals content immediately. The hero book stays open on its first spread.
+and reveals content immediately. The hero book stays open on its first spread. Headings render as plain text, cards do not tilt and nothing drifts.
 
 ## Form behaviour
 

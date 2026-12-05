@@ -5,7 +5,17 @@ type RevealProps = {
   children: ReactNode;
   className?: string;
   delay?: number;
-  variant?: "rise" | "mask" | "rule" | "fade-left" | "fade-right" | "scale" | "blur" | "cascade";
+  variant?:
+    | "rise"
+    | "mask"
+    | "rule"
+    | "fade-left"
+    | "fade-right"
+    | "scale"
+    | "blur"
+    | "cascade"
+    | "fall"
+    | "spin";
   once?: boolean;
   amount?: number;
 };
@@ -55,7 +65,17 @@ export function Reveal({
                     hidden: { opacity: 0, y: 24, filter: "blur(8px)" },
                     visible: { opacity: 1, y: 0, filter: "blur(0px)" },
                   }
-                : variant === "cascade"
+                : variant === "fall"
+                  ? {
+                      hidden: { opacity: 0, y: -120, rotate: -7 },
+                      visible: { opacity: 1, y: 0, rotate: 0 },
+                    }
+                  : variant === "spin"
+                    ? {
+                        hidden: { opacity: 0, rotateY: -100, scale: 0.9 },
+                        visible: { opacity: 1, rotateY: 0, scale: 1 },
+                      }
+                    : variant === "cascade"
                   ? {
                       hidden: { opacity: 0, y: 40, rotateX: -18, filter: "blur(4px)" },
                       visible: { opacity: 1, y: 0, rotateX: 0, filter: "blur(0px)" },
@@ -66,6 +86,13 @@ export function Reveal({
                     };
 
   const transition = { duration: 0.85, delay, ease: [0.16, 1, 0.3, 1] as const };
+  // Cards that drop or flip in settle on a spring, with a little bounce.
+  const cardTransition =
+    variant === "fall"
+      ? { type: "spring" as const, stiffness: 140, damping: 13, mass: 0.9, delay }
+      : variant === "spin"
+        ? { type: "spring" as const, stiffness: 90, damping: 15, delay }
+        : null;
 
   // A fully clipped element never registers as in view, so the mask is
   // animated on an inner element while the unclipped wrapper is observed.
@@ -91,8 +118,14 @@ export function Reveal({
       whileInView="visible"
       viewport={{ once, amount }}
       variants={variants}
-      transition={{ duration: 0.85, delay, ease: [0.16, 1, 0.3, 1] }}
-      style={variant === "rule" ? { transformOrigin: "left" } : undefined}
+      transition={cardTransition ?? transition}
+      style={
+        variant === "rule"
+          ? { transformOrigin: "left" }
+          : variant === "spin"
+            ? { transformPerspective: 1100 }
+            : undefined
+      }
     >
       {children}
     </motion.div>

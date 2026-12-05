@@ -2026,3 +2026,26 @@ dd {
     margin-top: 8%;
   }
 }
+
+/* Heading word reveal (Motion.tsx). Each word rises out of its own mask;
+   the padding keeps descenders from being clipped. */
+.word-mask {
+  display: inline-block;
+  overflow: hidden;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+  vertical-align: top;
+}
+
+.word-mask .word {
+  display: inline-block;
+  transform-origin: 0 100%;
+}
+
+.word-stop {
+  color: var(--color-gold-deep);
+}
+
+.on-ink .word-stop {
+  color: var(--color-gold-soft);
+}
