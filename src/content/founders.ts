@@ -13,6 +13,8 @@ export type Founder = {
   name: string | null;
   role: string;
   monogram: string;
+  /** A real photograph supplied by the founder; the monogram shows without one. */
+  photo?: { webp: string; jpg: string; alt: string };
   bio: string;
   tags: string[];
   /** "confirmed" gets a full editorial plate; "placeholder" gets a waiting plate. */
@@ -22,13 +24,18 @@ export type Founder = {
 export const founders = {
   heading: "The people behind the register.",
   intro:
-    "KAWS Academy is founded by Siddarth Shenoy and two co-founders. Full profiles and portraits are being prepared for launch.",
+    "KAWS Academy is founded by Siddarth Shenoy and two co-founders. The co-founders’ profiles and portraits are being prepared for launch.",
   people: [
     {
       id: "siddarth-shenoy",
       name: "Siddarth Shenoy",
       role: "Founder & Instructor",
       monogram: "SS",
+      photo: {
+        webp: "/images/siddarth-shenoy.webp",
+        jpg: "/images/siddarth-shenoy.jpg",
+        alt: "Siddarth Shenoy, founder of KAWS Academy, in a navy blazer",
+      },
       bio: "A financial-crime compliance instructor and the founder of KAWS Academy. He holds the Globally Certified Financial Crime Compliance Investigator and International KYC Specialist (IKYCA) credentials, and has taught compliance and sold courses to working professionals.",
       tags: ["FCC Investigator", "IKYCA KYC", "Instructor"],
       status: "confirmed",

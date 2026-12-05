@@ -52,8 +52,12 @@ Rules:
 
 - A single `shell` container with responsive side padding; 12-column grid on
   desktop.
-- Hero is asymmetric: 7 columns of type and form on the left, a rotated
-  “specimen” document on the right. No centred hero stack.
+- Hero is two columns on one paper ground: headline, lede and two actions
+  (yellow "Join the waitlist" linking to the waitlist section, and "Explore the
+  academy") on the left; on the right a decorative 3D book over gold guilloche
+  rosettes. Stacked on mobile. The hero has no form, no photograph, no coloured
+  panel and no small mono annotations; the only signup form is the waitlist
+  section's.
 - The header is 72px + 1px rule and sticky. `scroll-padding-top` clears it for
   anchor navigation.
 - Section rhythm is driven by content, not identical card bands. Alternating
@@ -65,15 +69,22 @@ Rules:
 
 Each section gets a distinct device so the page does not repeat one decoration:
 
-- **Hero** — engraved seal, guilloche rosette, ruled specimen card, subject
-  index strip along the fold.
+- **Hero** — a decorative open book (`HeroBook.tsx`) lying on a tilted 3D
+  desk plane: indigo cover board with thickness, uneven page stack, a stray
+  sheet poking out, a gold ribbon, loose ruled sheets underneath and a soft
+  shadow, all over two gold guilloche rosettes. Its four spreads come from
+  `heroBook` in `site.ts`, only restate facts published elsewhere, and are
+  `aria-hidden`, so its type scales with the book rather than keeping the 11px
+  floor. Subject index strip along the fold.
 - **Academy** — dictionary definition with hanging indents, oversized opening
   line, vertical note in the margin.
 - **Learning** — numbered syllabus rows that expand, plus an indigo panel for
   the “where the work leads” note.
 - **Why** — inverted indigo field with gold hairlines, no cards or icon grid.
-- **Founders** — three equal plates with monograms; the two unpublished
-  co-founders are explicitly labelled, not filled with invented faces.
+- **Founders** — three equal plates. Siddarth Shenoy's plate carries his real
+  photograph (`public/images/siddarth-shenoy.*`, 371×464, cropped from a
+  supplied image); the two unpublished co-founders keep monograms and are
+  explicitly labelled, not filled with invented faces.
 - **Waitlist** — a dark indigo “form sheet” with a yellow CTA, set against a
   paper section with registration marks.
 - **Footer** — reversed indigo bar, giant wordmark, guilloche watermark.
@@ -88,23 +99,24 @@ All decoration is drawn, not photographed:
   clear band, monogram, and foil accents. Its caption is sized to stay legible
   when scaled down on mobile.
 - Paper grain is a low-opacity `feTurbulence` SVG fixed over the page.
-- The specimen backing is a dot field; the specimen sheet is ruled with an SVG
-  hairline tile (not a repeating CSS gradient).
+- `specimen-rules` (an SVG hairline tile, not a repeating CSS gradient) remains
+  for ruled paper.
 - Rules, registration marks, and index numbers are CSS borders and mono type.
 
 ## Motion
 
 Framer Motion handles:
 
-- hero entrance (staggered line reveal, document settle),
+- hero entrance (staggered line reveal, book settle),
+- hero book page turns: a 3D leaf lifting off the right stack and landing on
+  the left, every ~4s, paused on hover; no controls (it is decoration),
 - scroll reveals for section content,
-- hover lift on the specimen card,
 - expand/collapse of syllabus rows,
 - waitlist state transitions.
 
 Motion is short, eased, and never continuous except the seal’s slow rotation.
 `prefers-reduced-motion` removes transforms, the seal spin, and smooth scrolling,
-and reveals content immediately.
+and reveals content immediately. The hero book stays open on its first spread.
 
 ## Form behaviour
 
@@ -123,7 +135,8 @@ and reveals content immediately.
 The design deliberately leaves holes rather than inventing proof:
 
 - One confirmed founder; two co-founders marked “Name to be announced”.
-- No portraits, testimonials, learner counts, prices, or accreditation claims.
+- No invented portraits, testimonials, learner counts, prices, or accreditation
+  claims. The only photograph is the founder's own, in the Founders section.
 - Social accounts render as “Soon” until URLs exist.
 - No contact details are published.
 

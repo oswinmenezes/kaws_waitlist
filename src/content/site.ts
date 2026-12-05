@@ -23,40 +23,11 @@ export const nav = {
 };
 
 export const hero = {
-  eyebrow: "Founding cohort",
-  issue: "2026",
   /** Editorial line breaks are authored, not left to the browser. */
   headline: ["Learn to follow", "the money."],
   /** A trailing “.” in a line renders as the gold full stop. */
   subhead:
     "Focused video courses in KYC, AML, and financial investigation. Practitioner-led, self-paced, and priced for the person paying their own way.",
-  note: "Built for analysts, investigators, and students",
-  register: {
-    eyebrow: "Founding register",
-    serial: "No. 001",
-    founderName: "Siddarth Shenoy",
-    stamp: "Waitlist open",
-    /** Founder credentials are the only proof the hero may carry; the full
-     * credential names live in PRODUCT.md and the Founders section. */
-    rows: [
-      { label: "Founder", value: "Siddarth Shenoy" },
-      { label: "Credentials", value: "GCFCI · IKYCA" },
-      { label: "Format", value: "Video, self-paced" },
-      { label: "Subjects", value: "KYC · AML · Investigation" },
-      { label: "Cohort", value: "Founding, 2026" },
-    ],
-  },
-  specimen: {
-    eyebrow: "Founding register",
-    serial: "No. 001",
-    rows: [
-      { label: "Format", value: "Video, self-paced" },
-      { label: "Status", value: "Waitlist open" },
-      { label: "Cohort", value: "Founding, 2026" },
-    ],
-    footer: "Siddarth Shenoy / Founder",
-    stamp: "Waitlist open",
-  },
   ticker: [
     "KYC",
     "Anti-money laundering",
@@ -65,6 +36,90 @@ export const hero = {
     "Due diligence",
     "Compliance",
   ],
+};
+
+export type BookPage =
+  | { kind: "title"; heading: string; body: string }
+  | { kind: "text"; heading: string; body: string[] }
+  | { kind: "list"; heading: string; items: string[]; numbered?: boolean; after?: string }
+  | { kind: "person"; heading: string; name: string; role: string; body: string };
+
+/**
+ * The hero book. Pages are read in pairs as open spreads, so keep an even
+ * count. Every line here restates facts already on the page (about, syllabus,
+ * founders); do not add learner numbers or outcomes until they are verified.
+ */
+export const heroBook = {
+  label: "Inside KAWS Academy",
+  pages: [
+    {
+      kind: "title",
+      heading: "KAWS Academy",
+      body: "A working academy for financial-crime compliance.",
+    },
+    {
+      kind: "text",
+      heading: "What we do",
+      body: [
+        "We teach the craft of following money: knowing a customer, reading an alert, tracing an entity.",
+        "Practical video courses for the people who keep the record straight.",
+      ],
+    },
+    {
+      kind: "list",
+      heading: "The syllabus",
+      numbered: true,
+      items: [
+        "Know your customer",
+        "Anti-money laundering",
+        "Financial investigation",
+        "Risk and judgment",
+      ],
+    },
+    {
+      kind: "list",
+      heading: "How it works",
+      items: [
+        "Recorded lessons, taken at your own pace.",
+        "Study fits around a full-time job.",
+        "Priced for a person, not a training budget.",
+      ],
+    },
+    {
+      kind: "person",
+      heading: "Your instructor",
+      name: "Siddarth Shenoy",
+      role: "Founder and instructor",
+      body: "He has taught compliance to working professionals, and founded KAWS Academy to make that teaching affordable for individuals.",
+    },
+    {
+      kind: "list",
+      heading: "His credentials",
+      items: [
+        "Globally Certified Financial Crime Compliance Investigator",
+        "International KYC Specialist (IKYCA)",
+      ],
+      after: "Siddarth's own credentials; KAWS does not award them.",
+    },
+    {
+      kind: "list",
+      heading: "Who it's for",
+      items: [
+        "Analysts and investigators already in the work",
+        "Career changers moving into compliance",
+        "Students aiming for a first compliance role",
+      ],
+    },
+    {
+      kind: "list",
+      heading: "What we believe",
+      items: [
+        "The work is a craft.",
+        "Access should not depend on an employer's budget.",
+        "Judgment is the qualification.",
+      ],
+    },
+  ] satisfies BookPage[],
 };
 
 export const about = {

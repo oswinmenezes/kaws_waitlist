@@ -1,9 +1,12 @@
 import { ArrowUpRight } from "lucide-react";
 
+const CTA = "Join the waitlist";
+
 const items = [
-  "Courses coming out soon",
+  "Founding cohort opens in 2026",
   "271+ people already on the waitlist",
-  "Add your name to the waitlist",
+  "Taught by Siddarth Shenoy",
+  CTA,
 ];
 
 export function RegistrationBanner() {
@@ -16,7 +19,7 @@ export function RegistrationBanner() {
           {loop.map((item, index) => (
             <span className="register-banner-item" key={`${item}-${index}`}>
               <span className="register-banner-dot" aria-hidden="true" />
-              {item === "Add your name to the waitlist" ? (
+              {item === CTA ? (
                 <a href="#waitlist" className="register-banner-link">
                   {item}
                   <ArrowUpRight size={14} aria-hidden="true" />
@@ -31,7 +34,7 @@ export function RegistrationBanner() {
           {loop.map((item, index) => (
             <span className="register-banner-item" key={`dup-${item}-${index}`}>
               <span className="register-banner-dot" aria-hidden="true" />
-              {item === "Add your name to the waitlist" ? (
+              {item === CTA ? (
                 <a href="#waitlist" className="register-banner-link" tabIndex={-1}>
                   {item}
                   <ArrowUpRight size={14} aria-hidden="true" />

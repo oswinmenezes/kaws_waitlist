@@ -8,7 +8,10 @@ export function Founders() {
 
   return (
     <section id="founders" className="relative overflow-clip section-pad">
-      <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
+      <div
+        className="pointer-events-none absolute inset-0 -z-10"
+        aria-hidden="true"
+      >
         <span className="outline-type absolute -right-[0.04em] top-24 hidden text-[24vw] leading-none opacity-60 lg:block">
           K
         </span>
@@ -39,17 +42,33 @@ export function Founders() {
                 transition={{ type: "spring", stiffness: 260, damping: 22 }}
               >
                 <figure className="plate">
-                  <Guilloche
-                    className="plate-rosette absolute inset-0 m-auto h-[92%] w-[92%] text-gold"
-                    opacity={0.5}
-                    rings={22}
-                    points={280}
-                  />
-                  <div className="absolute inset-0 z-[2] flex items-center justify-center p-6">
-                    <span className="plate-monogram display text-[clamp(4.8rem,8vw,7.5rem)] leading-none text-ink">
-                      {person.monogram}
-                    </span>
-                  </div>
+                  {person.photo ? (
+                    <picture>
+                      <source srcSet={person.photo.webp} type="image/webp" />
+                      <img
+                        className="plate-photo"
+                        src={person.photo.jpg}
+                        alt={person.photo.alt}
+                        width={371}
+                        height={464}
+                        loading="lazy"
+                      />
+                    </picture>
+                  ) : (
+                    <>
+                      <Guilloche
+                        className="plate-rosette absolute inset-0 m-auto h-[92%] w-[92%] text-gold"
+                        opacity={0.5}
+                        rings={22}
+                        points={280}
+                      />
+                      <div className="absolute inset-0 z-[2] flex items-center justify-center p-6">
+                        <span className="plate-monogram display text-[clamp(4.8rem,8vw,7.5rem)] leading-none text-ink">
+                          {person.monogram}
+                        </span>
+                      </div>
+                    </>
+                  )}
                   <span className="plate-corner" aria-hidden="true" />
                 </figure>
 
@@ -72,3 +91,4 @@ export function Founders() {
     </section>
   );
 }
+

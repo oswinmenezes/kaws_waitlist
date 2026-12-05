@@ -1,0 +1,282 @@
+- generic [ref=f10e2]:
+  - link "Skip to content" [ref=f10e3] [cursor=pointer]:
+    - /url: "#main"
+  - banner [ref=f10e4]:
+    - generic [ref=f10e5]:
+      - link "KAWS ACADEMY" [ref=f10e6] [cursor=pointer]:
+        - /url: "#top"
+        - generic [ref=f10e13]:
+          - strong [ref=f10e14]: KAWS
+          - generic [ref=f10e15]: Academy
+      - link "Join the waitlist" [ref=f10e16] [cursor=pointer]:
+        - /url: "#waitlist"
+  - generic "Waitlist notice" [ref=f10e21]:
+    - generic [ref=f10e22]:
+      - generic [ref=f10e23]:
+        - generic [ref=f10e24]: Courses coming out soon
+        - generic [ref=f10e27]: 271+ people already on the waitlist
+        - link "Add your name to the waitlist" [ref=f10e32] [cursor=pointer]:
+          - /url: "#waitlist"
+        - generic [ref=f10e36]: Courses coming out soon
+        - generic [ref=f10e39]: 271+ people already on the waitlist
+        - link "Add your name to the waitlist" [ref=f10e44] [cursor=pointer]:
+          - /url: "#waitlist"
+        - generic [ref=f10e48]: Courses coming out soon
+        - generic [ref=f10e51]: 271+ people already on the waitlist
+        - link "Add your name to the waitlist" [ref=f10e56] [cursor=pointer]:
+          - /url: "#waitlist"
+        - generic [ref=f10e60]: Courses coming out soon
+        - generic [ref=f10e63]: 271+ people already on the waitlist
+        - link "Add your name to the waitlist" [ref=f10e68] [cursor=pointer]:
+          - /url: "#waitlist"
+      - generic [aria-hidden] [ref=f10e72]:
+        - generic [ref=f10e73]: Courses coming out soon
+        - generic [ref=f10e76]: 271+ people already on the waitlist
+        - link [ref=f10e81] [cursor=pointer]:
+          - /url: "#waitlist"
+          - text: Add your name to the waitlist
+        - generic [ref=f10e85]: Courses coming out soon
+        - generic [ref=f10e88]: 271+ people already on the waitlist
+        - link [ref=f10e93] [cursor=pointer]:
+          - /url: "#waitlist"
+          - text: Add your name to the waitlist
+        - generic [ref=f10e97]: Courses coming out soon
+        - generic [ref=f10e100]: 271+ people already on the waitlist
+        - link [ref=f10e105] [cursor=pointer]:
+          - /url: "#waitlist"
+          - text: Add your name to the waitlist
+        - generic [ref=f10e109]: Courses coming out soon
+        - generic [ref=f10e112]: 271+ people already on the waitlist
+        - link [ref=f10e117] [cursor=pointer]:
+          - /url: "#waitlist"
+          - text: Add your name to the waitlist
+  - main [ref=f10e121]:
+    - generic [ref=f10e122]:
+      - generic [ref=f10e123]:
+        - generic [ref=f10e125]:
+          - heading "Learn to follow the money." [level=1] [ref=f10e126]:
+            - generic [ref=f10e127]: Learn to follow
+            - generic [ref=f10e129]: the money.
+          - paragraph [ref=f10e131]: Focused video courses in KYC, AML, and financial investigation. Practitioner-led, self-paced, and priced for the person paying their own way.
+          - generic [ref=f10e132]:
+            - link "Join the waitlist" [ref=f10e133] [cursor=pointer]:
+              - /url: "#waitlist"
+            - link "Explore the academy" [ref=f10e137] [cursor=pointer]:
+              - /url: "#academy"
+        - generic [ref=f10e149]:
+          - generic [ref=f10e160]:
+            - img [ref=f10e162]:
+              - generic [ref=f10e163]:
+                - generic [ref=f10e304]: KAWS ACADEMY · FOUNDING REGISTER
+                - generic [ref=f10e305]: FINANCIAL CRIME COMPLIANCE · EST. 2026
+                - generic [ref=f10e307]: FOUNDING COHORT
+                - generic [ref=f10e308]: KAWS
+                - generic [ref=f10e309]: EST. 2026
+            - paragraph [ref=f10e312]: KAWS Academy
+            - paragraph [ref=f10e314]: A working academy for financial-crime compliance.
+          - generic [ref=f10e324]:
+            - paragraph [ref=f10e325]: What we do
+            - paragraph [ref=f10e327]: "We teach the craft of following money: knowing a customer, reading an alert, tracing an entity."
+            - paragraph [ref=f10e328]: Practical video courses for the people who keep the record straight.
+      - generic "Subjects taught" [ref=f10e330]:
+        - generic [ref=f10e331]:
+          - list [ref=f10e332]:
+            - listitem [ref=f10e333]: KYC
+            - listitem [ref=f10e335]: Anti-money laundering
+            - listitem [ref=f10e337]: Financial investigation
+            - listitem [ref=f10e339]: Risk
+            - listitem [ref=f10e341]: Due diligence
+            - listitem [ref=f10e343]: Compliance
+            - listitem [ref=f10e345]: KYC
+            - listitem [ref=f10e347]: Anti-money laundering
+            - listitem [ref=f10e349]: Financial investigation
+            - listitem [ref=f10e351]: Risk
+            - listitem [ref=f10e353]: Due diligence
+            - listitem [ref=f10e355]: Compliance
+          - list [aria-hidden] [ref=f10e357]:
+            - listitem [ref=f10e358]: KYC
+            - listitem [ref=f10e360]: Anti-money laundering
+            - listitem [ref=f10e362]: Financial investigation
+            - listitem [ref=f10e364]: Risk
+            - listitem [ref=f10e366]: Due diligence
+            - listitem [ref=f10e368]: Compliance
+            - listitem [ref=f10e370]: KYC
+            - listitem [ref=f10e372]: Anti-money laundering
+            - listitem [ref=f10e374]: Financial investigation
+            - listitem [ref=f10e376]: Risk
+            - listitem [ref=f10e378]: Due diligence
+            - listitem [ref=f10e380]: Compliance
+    - generic [ref=f10e382]:
+      - generic [aria-hidden]:
+        - generic: K
+      - generic [ref=f10e383]:
+        - generic [ref=f10e384]:
+          - heading "A working academy for financial-crime compliance." [level=2] [ref=f10e387]
+          - generic [ref=f10e388]:
+            - paragraph [ref=f10e390]: "KAWS Academy is a new school for the people who keep the record straight: the analyst reviewing an alert, the investigator tracing an entity, the student preparing for a first role."
+            - generic [ref=f10e391]:
+              - paragraph [ref=f10e393]: The teaching is practical and focused. Recorded lessons cover the core of the work, from knowing a customer to following evidence across an account. Study fits around a full-time job, and the price is set for an individual rather than a corporate training budget.
+              - paragraph [ref=f10e395]: It is designed for people already in the field and for those trying to enter it. The register is deliberately small while the first cohort is built.
+        - generic [ref=f10e399]:
+          - paragraph [ref=f10e401]: KAWS Academy
+          - paragraph [ref=f10e403]: Practical training for the people who do the work — built around real cases, clear judgment, and skills you can use on the job.
+        - generic [ref=f10e404]:
+          - paragraph [ref=f10e408]: The work is a craft.
+          - paragraph [ref=f10e412]: Access should not depend on an employer's budget.
+          - paragraph [ref=f10e416]: Judgment is the qualification.
+    - generic [ref=f10e417]:
+      - generic [aria-hidden]:
+        - generic: S
+      - generic [ref=f10e418]:
+        - generic [ref=f10e419]:
+          - heading "The working syllabus." [level=2] [ref=f10e422]
+          - paragraph [ref=f10e425]: The founding curriculum covers the core of financial-crime compliance in four subjects.
+        - generic [ref=f10e426]:
+          - generic [ref=f10e428]:
+            - article [ref=f10e430]:
+              - button "01 Know your customer Identity, ownership, and the ongoing work of knowing who you are doing business with." [expanded] [ref=f10e431] [cursor=pointer]:
+                - generic [ref=f10e432]: "01"
+                - generic [ref=f10e433]:
+                  - generic [ref=f10e434]: Know your customer
+                  - generic [ref=f10e435]: Identity, ownership, and the ongoing work of knowing who you are doing business with.
+              - generic [ref=f10e438]:
+                - paragraph [ref=f10e439]: Customer and entity identity
+                - paragraph [ref=f10e441]: Beneficial ownership
+                - paragraph [ref=f10e443]: Risk rating
+                - paragraph [ref=f10e445]: Ongoing review
+            - article [ref=f10e448]:
+              - button "02 Anti-money laundering How illicit money moves, the controls built to catch it, and the reporting that follows." [ref=f10e449] [cursor=pointer]:
+                - generic [ref=f10e450]: "02"
+                - generic [ref=f10e451]:
+                  - generic [ref=f10e452]: Anti-money laundering
+                  - generic [ref=f10e453]: How illicit money moves, the controls built to catch it, and the reporting that follows.
+            - article [ref=f10e456]:
+              - button "03 Financial investigation Following evidence across accounts, entities, and transactions to build a case that holds." [ref=f10e457] [cursor=pointer]:
+                - generic [ref=f10e458]: "03"
+                - generic [ref=f10e459]:
+                  - generic [ref=f10e460]: Financial investigation
+                  - generic [ref=f10e461]: Following evidence across accounts, entities, and transactions to build a case that holds.
+            - article [ref=f10e464]:
+              - button "04 Risk and judgment Reading exposure, prioritising alerts, and documenting decisions so they survive review." [ref=f10e465] [cursor=pointer]:
+                - generic [ref=f10e466]: "04"
+                - generic [ref=f10e467]:
+                  - generic [ref=f10e468]: Risk and judgment
+                  - generic [ref=f10e469]: Reading exposure, prioritising alerts, and documenting decisions so they survive review.
+          - complementary [ref=f10e471]:
+            - generic [ref=f10e473]:
+              - paragraph [ref=f10e474]: Where the work leads
+              - list [ref=f10e475]:
+                - listitem [ref=f10e476]: Anti-Money Laundering Specialist
+                - listitem [ref=f10e477]: Risk Analyst
+                - listitem [ref=f10e478]: Financial Investigator
+    - generic [ref=f10e482]:
+      - generic [aria-hidden]:
+        - generic: KA
+      - generic [ref=f10e483]:
+        - generic [ref=f10e484]:
+          - heading "Built for the way this work is actually learned." [level=2] [ref=f10e487]
+          - paragraph [ref=f10e490]: "Compliance training is often priced for corporate budgets, built for a checkbox, or out of date by the time it ships. KAWS Academy is the alternative: focused courses, a practitioner's point of view, and a price that does not assume an employer is paying."
+        - generic [ref=f10e491]:
+          - article [ref=f10e493]:
+            - heading "Your pace" [level=3] [ref=f10e495]
+            - paragraph [ref=f10e496]: Recorded lessons that fit around shift work and a full-time job. Start where you are and return when you can.
+            - generic: "01"
+          - article [ref=f10e498]:
+            - heading "The work, not the brochure" [level=3] [ref=f10e500]
+            - paragraph [ref=f10e501]: "Teaching built around the questions that come up in real compliance roles: who is this customer, where did the money come from, what does the evidence show."
+            - generic: "02"
+          - article [ref=f10e503]:
+            - heading "Access by design" [level=3] [ref=f10e505]
+            - paragraph [ref=f10e506]: A course fee, not a corporate training contract. The point is to make serious compliance education possible for individuals.
+            - generic: "03"
+        - paragraph [ref=f10e509]: Compliance is a craft. It should be taught like one.
+    - generic [ref=f10e513]:
+      - generic [aria-hidden]:
+        - generic: K
+      - generic [ref=f10e514]:
+        - generic [ref=f10e515]:
+          - heading "The people behind the register." [level=2] [ref=f10e518]
+          - paragraph [ref=f10e521]: KAWS Academy is founded by Siddarth Shenoy and two co-founders. The co-founders’ profiles and portraits are being prepared for launch.
+        - generic [ref=f10e522]:
+          - article [ref=f10e524]:
+            - figure [ref=f10e525]:
+              - img "Siddarth Shenoy, founder of KAWS Academy, in a navy blazer" [ref=f10e526]
+            - generic [ref=f10e528]:
+              - heading "Siddarth Shenoy" [level=3] [ref=f10e529]
+              - paragraph [ref=f10e530]: Founder & Instructor
+              - paragraph [ref=f10e531]: A financial-crime compliance instructor and the founder of KAWS Academy. He holds the Globally Certified Financial Crime Compliance Investigator and International KYC Specialist (IKYCA) credentials, and has taught compliance and sold courses to working professionals.
+          - article [ref=f10e533]:
+            - figure [ref=f10e534]:
+              - generic [ref=f10e559]: C1
+            - generic [ref=f10e562]:
+              - heading "To be announced" [level=3] [ref=f10e563]
+              - paragraph [ref=f10e564]: Co-founder
+              - paragraph [ref=f10e565]: Profile and portrait to be published with the founding cohort.
+          - article [ref=f10e567]:
+            - figure [ref=f10e568]:
+              - generic [ref=f10e593]: C2
+            - generic [ref=f10e596]:
+              - heading "To be announced" [level=3] [ref=f10e597]
+              - paragraph [ref=f10e598]: Co-founder
+              - paragraph [ref=f10e599]: Profile and portrait to be published with the founding cohort.
+    - region "Put your name in the founding register." [ref=f10e600]:
+      - generic [ref=f10e602]:
+        - generic [ref=f10e603]:
+          - heading "Put your name in the founding register." [level=2] [ref=f10e605]
+          - paragraph [ref=f10e607]: The first KAWS Academy cohort is being prepared. Leave your details and we will write once, when seats are ready.
+          - generic [ref=f10e608]:
+            - generic [ref=f10e610]:
+              - generic [ref=f10e611]: "01"
+              - paragraph [ref=f10e612]: You leave your name and email.
+            - generic [ref=f10e614]:
+              - generic [ref=f10e615]: "02"
+              - paragraph [ref=f10e616]: We write when the first cohort opens.
+            - generic [ref=f10e618]:
+              - generic [ref=f10e619]: "03"
+              - paragraph [ref=f10e620]: You decide if it is for you.
+        - generic [ref=f10e623]:
+          - generic [ref=f10e624]:
+            - paragraph [ref=f10e625]: Get early access.
+            - paragraph [ref=f10e626]: Save your spot for the first cohort.
+          - generic [ref=f10e628]:
+            - status [ref=f10e629]
+            - generic [ref=f10e630]:
+              - text: Full name
+              - textbox "Full name" [ref=f10e631]:
+                - /placeholder: Your name
+            - generic [ref=f10e632]:
+              - text: Email address
+              - textbox "Email address" [ref=f10e633]:
+                - /placeholder: you@example.com
+            - button "Join the waitlist" [ref=f10e634] [cursor=pointer]
+  - contentinfo [ref=f10e638]:
+    - generic [ref=f10e639]:
+      - generic [ref=f10e640]:
+        - generic [ref=f10e642]:
+          - generic [ref=f10e643]: KAWS
+          - generic [ref=f10e644]: ACADEMY
+        - generic [ref=f10e645]:
+          - list [ref=f10e647]:
+            - listitem [ref=f10e648]:
+              - link "The academy" [ref=f10e649] [cursor=pointer]:
+                - /url: "#academy"
+            - listitem [ref=f10e650]:
+              - link "Learning" [ref=f10e651] [cursor=pointer]:
+                - /url: "#learning"
+            - listitem [ref=f10e652]:
+              - link "Founders" [ref=f10e653] [cursor=pointer]:
+                - /url: "#founders"
+            - listitem [ref=f10e654]:
+              - link "Join the waitlist" [ref=f10e655] [cursor=pointer]:
+                - /url: "#waitlist"
+          - list [ref=f10e657]:
+            - listitem [ref=f10e658]: LinkedIn
+            - listitem [ref=f10e659]: Instagram
+            - listitem [ref=f10e660]: YouTube
+          - generic [ref=f10e668]:
+            - strong [ref=f10e669]: KAWS
+            - generic [ref=f10e670]: Academy
+      - generic [ref=f10e671]:
+        - paragraph [ref=f10e672]: © 2026 KAWS Academy. All rights reserved.
+        - link "Back to top" [ref=f10e673] [cursor=pointer]:
+          - /url: "#top"

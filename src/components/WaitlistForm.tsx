@@ -8,13 +8,7 @@ type Status = "idle" | "loading" | "success" | "duplicate" | "error";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-type WaitlistFormProps = {
-  /** "register" renders the compact ruled-lines entry used in the hero. */
-  variant?: "sheet" | "register";
-  onRegistered?: () => void;
-};
-
-export function WaitlistForm({ variant = "sheet", onRegistered }: WaitlistFormProps = {}) {
+export function WaitlistForm() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<Status>("idle");
@@ -73,7 +67,6 @@ export function WaitlistForm({ variant = "sheet", onRegistered }: WaitlistFormPr
     try {
       const result = await submitWaitlist({ name, email });
       setStatus(result.status);
-      if (result.status === "success") onRegistered?.();
     } catch {
       setStatus("error");
       setError(waitlist.error.body);
@@ -84,10 +77,8 @@ export function WaitlistForm({ variant = "sheet", onRegistered }: WaitlistFormPr
   const activeMessage =
     status === "success" ? waitlist.success : status === "duplicate" ? waitlist.duplicate : null;
 
-  const isRegister = variant === "register";
-
   return (
-    <div className={`w-full${isRegister ? " hero-register-form" : ""}`}>
+    <div className="w-full">
       <AnimatePresence mode="wait" initial={false}>
         {isComplete && activeMessage ? (
           <motion.div
@@ -101,30 +92,24 @@ export function WaitlistForm({ variant = "sheet", onRegistered }: WaitlistFormPr
             className="py-4"
           >
             <div className="flex items-start gap-4">
-              <span className={`status-icon shrink-0 ${isRegister ? "text-gold" : "text-gold-deep"}`}>
+              <span className={`status-icon shrink-0 text-gold-deep`}>
                 <Check size={18} strokeWidth={2.2} aria-hidden="true" />
               </span>
               <div>
                 <p
-                  className={`display leading-tight ${
-                    isRegister ? "text-2xl text-paper" : "text-2xl text-ink-deep"
-                  }`}
+                  className="display text-2xl leading-tight text-ink-deep"
                 >
                   {activeMessage.heading}
                 </p>
                 <p
-                  className={`mt-3 max-w-sm text-sm leading-relaxed ${
-                    isRegister ? "text-paper/70" : "text-ink-soft"
-                  }`}
+                  className="mt-3 max-w-sm text-sm leading-relaxed text-ink-soft"
                 >
                   {activeMessage.body}
                 </p>
                 <button
                   type="button"
                   onClick={reset}
-                  className={`link-line mt-6 text-sm font-medium ${
-                    isRegister ? "text-paper" : "text-ink"
-                  }`}
+                  className="link-line mt-6 text-sm font-medium text-ink"
                 >
                   <RotateCcw size={14} aria-hidden="true" />
                   Use different details
@@ -141,16 +126,16 @@ export function WaitlistForm({ variant = "sheet", onRegistered }: WaitlistFormPr
             exit={reduce ? undefined : { opacity: 0, y: -8 }}
             transition={{ duration: 0.25 }}
             aria-busy={status === "loading"}
-            className={isRegister ? "hero-register-fields space-y-5" : "space-y-5"}
+            className="space-y-5"
           >
             <span className="sr-only" role="status" aria-live="polite">
               {status === "loading" ? "Adding you to the waitlist." : ""}
             </span>
 
-            <div className={isRegister ? "hero-register-line" : undefined}>
+            <div>
               <label
                 htmlFor={nameId}
-                className={`micro-sm ${isRegister ? "text-gold-soft" : "text-ink-soft"}`}
+                className="micro-sm text-ink-soft"
               >
                 {waitlist.form.nameLabel}
               </label>
@@ -171,14 +156,14 @@ export function WaitlistForm({ variant = "sheet", onRegistered }: WaitlistFormPr
                 }}
                 placeholder={waitlist.form.namePlaceholder}
                 aria-invalid={status === "error" && !name.trim()}
-                className={isRegister ? "field field-on-ink mt-2" : "field mt-2"}
+                className="field mt-2"
               />
             </div>
 
-            <div className={isRegister ? "hero-register-line" : undefined}>
+            <div>
               <label
                 htmlFor={emailId}
-                className={`micro-sm ${isRegister ? "text-gold-soft" : "text-ink-soft"}`}
+                className="micro-sm text-ink-soft"
               >
                 {waitlist.form.emailLabel}
               </label>
@@ -201,13 +186,13 @@ export function WaitlistForm({ variant = "sheet", onRegistered }: WaitlistFormPr
                 placeholder={waitlist.form.emailPlaceholder}
                 aria-invalid={status === "error" && (!email.trim() || !EMAIL_PATTERN.test(email.trim()))}
                 aria-describedby={error ? errorId : undefined}
-                className={isRegister ? "field field-on-ink mt-2" : "field mt-2"}
+                className="field mt-2"
               />
             </div>
 
             <button
               type="submit"
-              className={isRegister ? "btn btn--yellow on-ink-btn mt-2 w-full" : "btn mt-2 w-full"}
+              className="btn mt-2 w-full"
               disabled={status === "loading"}
             >
               {status === "loading" ? (
@@ -231,11 +216,7 @@ export function WaitlistForm({ variant = "sheet", onRegistered }: WaitlistFormPr
                   initial={reduce ? false : { opacity: 0, y: -6 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={reduce ? undefined : { opacity: 0, y: -6 }}
-                  className={
-                    isRegister
-                      ? "border-t border-[#f2a3a3]/40 pt-3 text-sm text-[#f6c9c9]"
-                      : "border-t border-[#9b2f2f]/30 pt-3 text-sm text-[#8f2a2a]"
-                  }
+                  className="border-t border-[#9b2f2f]/30 pt-3 text-sm text-[#8f2a2a]"
                 >
                   {error}
                 </motion.p>
@@ -244,7 +225,7 @@ export function WaitlistForm({ variant = "sheet", onRegistered }: WaitlistFormPr
           </motion.form>
         )}
       </AnimatePresence>
-      {status === "success" && !isRegister ? (
+      {status === "success" ? (
         <motion.div
           initial={reduce ? false : { opacity: 0 }}
           animate={{ opacity: 1 }}

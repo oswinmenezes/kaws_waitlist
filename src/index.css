@@ -191,9 +191,6 @@ dd {
     scroll-behavior: auto;
   }
 
-  .register-sheet-wrap {
-    transform: none !important;
-  }
 }
 
 /* ------------------------------------------------------------------ */
@@ -572,22 +569,53 @@ dd {
   position: relative;
   isolation: isolate;
   overflow: clip;
-  min-height: calc(100svh - var(--header-h) - 1px);
+  /* Fill the first screen below the sticky header and registration banner. */
+  min-height: calc(100svh - var(--header-h) - 2.75rem);
   display: flex;
   flex-direction: column;
 }
 
-.hero-masthead {
-  border-bottom: 1px solid var(--color-line);
+.hero-split {
+  flex: 1;
+  display: grid;
+}
+
+@media (min-width: 1024px) {
+  .hero-split {
+    grid-template-columns: minmax(0, 1fr) minmax(28rem, 46%);
+  }
+}
+
+/* Left: the pitch, on paper. Side padding matches the header. */
+.hero-main {
+  display: flex;
+  align-items: center;
+  padding: clamp(2.5rem, 6vw, 4rem) 1.25rem clamp(3rem, 6vw, 4rem);
+}
+
+@media (min-width: 640px) {
+  .hero-main {
+    padding-inline: 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero-main {
+    padding-inline: 2.5rem clamp(2.5rem, 5vw, 5rem);
+  }
+}
+
+.hero-main-inner {
+  width: 100%;
+  max-width: 46rem;
 }
 
 .hero-title {
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: clamp(3rem, 6.4vw, 6rem);
+  font-size: clamp(3rem, 6.4vw, 7rem);
   line-height: 0.88;
   letter-spacing: -0.045em;
-  max-width: none;
   text-wrap: normal;
 }
 
@@ -609,45 +637,9 @@ dd {
   color: var(--color-gold-deep);
 }
 
-.hero-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.75rem;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--color-ink-soft);
-}
-
-.hero-eyebrow-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 999px;
-  background: var(--color-gold);
-}
-
-.hero-eyebrow-sep {
-  width: 1.4rem;
-  height: 1px;
-  background: var(--color-line-strong);
-}
-
-.hero-lede {
-  margin-top: 2.1rem;
-  display: flex;
-  align-items: stretch;
-  gap: 1.15rem;
-  max-width: 35rem;
-}
-
-.hero-lede-rule {
-  flex: 0 0 3px;
-  margin-block: 0.25rem;
-  background: var(--color-gold);
-}
-
 .hero-subhead {
+  margin-top: clamp(1.4rem, 2.4vw, 1.9rem);
+  max-width: 34rem;
   font-family: var(--font-display);
   font-size: clamp(1.05rem, 1.45vw, 1.3rem);
   font-weight: 500;
@@ -656,95 +648,386 @@ dd {
   color: var(--color-ink-deep);
 }
 
-.hero-note {
-  margin-top: 1.9rem;
+.hero-actions {
+  margin-top: clamp(1.9rem, 3.2vw, 2.6rem);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem 2rem;
+}
+
+.hero-explore {
   display: inline-flex;
   align-items: center;
-  gap: 0.6rem;
-  font-size: 0.875rem;
+  gap: 0.75rem;
+  padding-block: 0.25rem;
+  font-size: 0.9375rem;
   font-weight: 500;
+  color: var(--color-ink-soft);
+  transition: color 0.25s ease;
+}
+
+.hero-explore:hover {
+  color: var(--color-ink);
+}
+
+.hero-explore-icon {
+  display: flex;
+  width: 2.25rem;
+  height: 2.25rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(51, 56, 160, 0.2);
+  border-radius: 999px;
+  transition: transform 0.3s ease;
+}
+
+.hero-explore:hover .hero-explore-icon {
+  transform: translateY(0.25rem);
+}
+
+/* Right: an open book lying on the page, over gold rosettes. */
+.hero-side {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 1.25rem 1.5rem;
+}
+
+@media (min-width: 1024px) {
+  .hero-side {
+    padding: 2rem 2.5rem 2rem 0;
+  }
+}
+
+.hero-amoeba {
+  position: absolute;
+  aspect-ratio: 1;
+  color: var(--color-gold);
+  pointer-events: none;
+}
+
+.hero-amoeba--main {
+  top: 50%;
+  left: 50%;
+  width: min(46rem, 118%);
+  translate: -50% -50%;
+}
+
+.hero-amoeba--small {
+  bottom: 1.5rem;
+  left: -5rem;
+  width: 13rem;
+}
+
+@media (max-width: 1023px) {
+  .hero-amoeba--small {
+    display: none;
+  }
+}
+
+.hero-book {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 36rem;
+}
+
+/* The desk: one tilted 3D plane that the book and loose sheets lie on. */
+.desk {
+  perspective: 1500px;
+  perspective-origin: 50% 20%;
+  padding-block: 3rem 2rem;
+}
+
+.desk-scene {
+  position: relative;
+  width: 86%;
+  margin-inline: auto;
+  transform-style: preserve-3d;
+  transform: rotateX(40deg) rotateZ(-9deg);
+}
+
+.desk-shadow {
+  position: absolute;
+  inset: 2% 0 -6% 4%;
+  border-radius: 14px;
+  background: rgba(35, 39, 95, 0.32);
+  filter: blur(22px);
+  transform: translateZ(-26px);
+}
+
+.desk-sheet {
+  position: absolute;
+  aspect-ratio: 3 / 4;
+  background-color: var(--color-paper-warm);
+  border: 1px solid var(--color-cream-deep);
+  box-shadow: 0 8px 16px -10px rgba(35, 39, 95, 0.4);
+}
+
+.desk-sheet--a {
+  top: 24%;
+  left: -16%;
+  width: 44%;
+  transform: translateZ(-22px) rotate(-15deg);
+}
+
+.desk-sheet--b {
+  top: -16%;
+  right: -9%;
+  width: 38%;
+  background-color: var(--color-cream);
+  transform: translateZ(-23px) rotate(12deg);
+}
+
+.book3d {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  transform-style: preserve-3d;
+}
+
+/* Cover board, with a second plane for its thickness. */
+.book3d-cover {
+  position: absolute;
+  inset: -0.6rem -0.8rem -0.75rem;
+  border-radius: 4px;
+  background: var(--color-ink);
+  transform: translateZ(-16px);
+  transform-style: preserve-3d;
+}
+
+.book3d-cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 4px;
+  background: var(--color-ink-deep);
+  transform: translateZ(-4px);
+}
+
+/* Each open half dips toward the gutter. */
+.book3d-half {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  transform-style: preserve-3d;
+}
+
+.book3d-half--left {
+  left: 0;
+  transform-origin: right center;
+  transform: rotateY(7deg);
+}
+
+.book3d-half--right {
+  right: 0;
+  transform-origin: left center;
+  transform: rotateY(-7deg);
+}
+
+.book3d-layer {
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--color-cream-deep);
+  background: var(--color-paper-warm);
+}
+
+/* A loose sheet tucked in the back of the book, poking out. */
+.book3d-stray {
+  position: absolute;
+  inset: 8% -9% 12% 10%;
+  border: 1px solid var(--color-cream-deep);
+  background-color: var(--color-cream);
+  transform: translateZ(-7px) rotate(5deg);
+}
+
+.book3d-ribbon {
+  position: absolute;
+  top: 58%;
+  left: 3%;
+  width: 0.65rem;
+  height: 62%;
+  background: var(--color-gold);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 90%, 0 100%);
+  transform: translateZ(1px) rotate(4deg);
+  transform-origin: top center;
+}
+
+.book3d-leaf {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 50%;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+}
+
+.book3d-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.book3d-face--back {
+  transform: rotateY(180deg);
+}
+
+.book3d-shade {
+  position: absolute;
+  inset: 0;
+  background: var(--color-ink-deep);
+  pointer-events: none;
+}
+
+.folio-page {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  container-type: inline-size;
+  background: var(--color-paper-warm);
+}
+
+.folio-page--left {
+  border-radius: 3px 0 0 3px;
+  box-shadow: inset -18px 0 22px -16px rgba(35, 39, 95, 0.4);
+}
+
+.folio-page--right {
+  border-radius: 0 3px 3px 0;
+  box-shadow: inset 18px 0 22px -16px rgba(35, 39, 95, 0.4);
+}
+
+.folio-page::after {
+  content: "";
+  position: absolute;
+  inset: 4cqi;
+  border: 1px solid var(--color-line);
+  pointer-events: none;
+}
+
+.folio-page-inner {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 10cqi 10cqi 9cqi;
+  /* Decorative and hidden from assistive tech, so the type scales with the
+     book (no 11px floor) and every page keeps its layout at any size. */
+  font-size: min(5.1cqi, 14px);
+  color: var(--color-ink-deep);
+}
+
+/* Page typography (sized from the page width). */
+.folio-heading {
+  font-family: var(--font-display);
+  font-size: 1.6em;
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--color-ink);
+  text-wrap: balance;
+}
+
+.folio-rule {
+  display: block;
+  flex: none;
+  width: 2.2em;
+  height: 2px;
+  margin: 0.75em 0 0.9em;
+  background: var(--color-gold);
+}
+
+.folio-text {
+  line-height: 1.5;
+}
+
+.folio-text + .folio-text {
+  margin-top: 0.7em;
+}
+
+.folio-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55em;
+}
+
+.folio-list li {
+  display: grid;
+  grid-template-columns: 1.9em minmax(0, 1fr);
+  gap: 0.35em;
+  padding-bottom: 0.55em;
+  border-bottom: 1px solid var(--color-line);
+  line-height: 1.4;
+}
+
+.folio-marker {
+  padding-top: 0.1em;
+  font-family: var(--font-mono);
+  font-size: 0.8em;
+  color: var(--color-gold-deep);
+}
+
+.folio-after {
+  margin-top: auto;
+  font-size: 0.86em;
+  line-height: 1.4;
   color: var(--color-ink-soft);
 }
 
-/* Hero register — the founding register, printed on indigo. */
-.hero-register {
-  margin-top: 2.6rem;
-  max-width: 35rem;
-  padding: clamp(1.4rem, 2.6vw, 2rem);
-  background: var(--color-ink-deep);
-  color: var(--color-paper);
-  border: 1px solid var(--color-ink-deep);
-  box-shadow:
-    10px 12px 0 0 var(--color-gold),
-    0 30px 60px -36px rgba(35, 39, 95, 0.55);
+.folio-person-name {
+  font-family: var(--font-display);
+  font-size: 1.45em;
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--color-ink);
 }
 
-.hero-register-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 1rem;
-  padding-bottom: 0.9rem;
-  margin-bottom: 1.4rem;
-  border-bottom: 1px solid rgba(247, 247, 247, 0.22);
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--color-gold-soft);
-}
-
-.hero-register-line {
-  padding-bottom: 0.2rem;
-}
-
-.hero-register-note {
-  margin-top: 1.5rem;
-  padding-top: 1.1rem;
-  border-top: 1px solid rgba(247, 247, 247, 0.16);
-  display: flex;
-  align-items: center;
-  gap: 0.65rem;
-  font-size: 0.875rem;
+.folio-person-role {
+  margin: 0.3em 0 0.8em;
+  font-size: 0.9em;
   font-weight: 500;
-  color: rgba(247, 247, 247, 0.72);
+  color: var(--color-gold-deep);
 }
 
-.on-ink-btn {
-  --btn-shadow: rgba(252, 198, 29, 0.88);
-  box-shadow: 5px 5px 0 0 var(--color-paper);
+.folio-title {
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
 }
 
-.hero-note-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 999px;
-  background: var(--color-peach-deep);
-  box-shadow: 0 0 0 4px rgba(232, 169, 122, 0.25);
+.folio-title-seal {
+  width: 44cqi;
+  margin-bottom: 0.9em;
 }
 
-.hero-entry {
-  border-top: 1px solid var(--color-ink);
-  border-bottom: 1px solid var(--color-ink);
-  transition: border-color 0.25s ease;
+.folio-title-name {
+  font-family: var(--font-display);
+  font-size: 1.9em;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  color: var(--color-ink);
 }
 
-.hero-entry:focus-within {
-  border-color: var(--color-gold);
+.folio-title .folio-rule {
+  margin-inline: auto;
 }
 
-.hero-entry .field {
-  height: 3.6rem;
-  border-bottom: 0;
-  padding-top: 0.9rem;
-}
-
-.hero-entry .field:focus {
-  background: transparent;
-}
-
-.hero-entry .field:focus-visible {
-  outline-offset: -2px;
+.folio-title-body {
+  max-width: 16em;
+  font-size: 0.95em;
+  line-height: 1.45;
+  color: var(--color-ink-soft);
 }
 
 .seal-spin {
@@ -826,160 +1109,6 @@ dd {
 
 .specimen-row:last-child {
   border-bottom: 0;
-}
-
-/* Register sheet — the hero specimen (seal + ruled rows). */
-.register-sheet-wrap {
-  position: relative;
-  width: 100%;
-  transform: rotate(1.6deg);
-  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.register-sheet-wrap:hover {
-  transform: rotate(0deg) translateY(-4px);
-}
-
-.register-sheet-back {
-  position: absolute;
-  inset: 0;
-  transform: translate(0.85rem, 0.85rem);
-  border: 1px solid rgba(51, 56, 160, 0.3);
-  background: var(--color-paper-shade);
-}
-
-.register-sheet-back::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: radial-gradient(rgba(51, 56, 160, 0.16) 0.6px, transparent 0.7px);
-  background-size: 5px 5px;
-}
-
-.register-sheet {
-  position: relative;
-  z-index: 1;
-  border: 1px solid var(--color-ink);
-  padding: clamp(1.2rem, 2.4vw, 1.9rem);
-  box-shadow:
-    0 1px 0 rgba(51, 56, 160, 0.1),
-    0 28px 60px -40px rgba(35, 39, 95, 0.55);
-}
-
-.register-sheet-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding-bottom: 0.85rem;
-  border-bottom: 1px solid var(--color-ink);
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--color-ink-soft);
-}
-
-.register-sheet-body {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.4rem;
-  padding-top: 1.4rem;
-}
-
-@media (min-width: 30rem) {
-  .register-sheet-body {
-    grid-template-columns: 10.5rem 1fr;
-    align-items: start;
-  }
-}
-
-.register-sheet-seal {
-  max-width: 11rem;
-  margin-inline: auto;
-}
-
-@media (min-width: 30rem) {
-  .register-sheet-seal {
-    margin-inline: 0;
-  }
-}
-
-.register-rows {
-  margin: 0;
-}
-
-.register-row {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 1.25rem;
-  padding-block: 0.62rem;
-  border-bottom: 1px solid var(--color-line);
-}
-
-.register-row:first-child {
-  padding-top: 0.15rem;
-}
-
-.register-row dt {
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--color-ink-soft);
-  flex: none;
-}
-
-.register-row dd {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: clamp(0.95rem, 1.4vw, 1.08rem);
-  font-weight: 600;
-  letter-spacing: -0.015em;
-  line-height: 1.25;
-  color: var(--color-ink-deep);
-  text-align: right;
-  text-wrap: balance;
-}
-
-.register-sheet-foot {
-  margin-top: 1.3rem;
-  padding-top: 0.9rem;
-  border-top: 1px solid var(--color-ink);
-  display: flex;
-  align-items: baseline;
-  gap: 0.6rem;
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--color-ink-soft);
-}
-
-.register-sheet-foot-sep {
-  color: var(--color-gold-deep);
-}
-
-.register-stamp {
-  position: absolute;
-  right: 1rem;
-  bottom: 3.4rem;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border: 2px solid var(--color-gold);
-  color: var(--color-gold-deep);
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  font-weight: 500;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  line-height: 1;
-  padding: 0.6rem 0.75rem;
-  transform: rotate(-8deg);
-  background: rgba(252, 250, 244, 0.72);
-  pointer-events: none;
 }
 
 .stamp {
@@ -1700,6 +1829,16 @@ dd {
   z-index: 3;
 }
 
+/* A founder photograph fills the plate's inner frame (the ::after rule). */
+.plate-photo {
+  position: absolute;
+  inset: 0.55rem;
+  width: calc(100% - 1.1rem);
+  height: calc(100% - 1.1rem);
+  object-fit: cover;
+  object-position: 50% 20%;
+}
+
 .plate-rosette {
   transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -1877,16 +2016,6 @@ dd {
 }
 
 @media (max-width: 639px) {
-  .hero-eyebrow {
-    font-size: 0.66rem;
-    letter-spacing: 0.14em;
-    gap: 0.55rem;
-  }
-
-  .hero-eyebrow-sep {
-    width: 1rem;
-  }
-
   .book-sheet-title {
     margin-top: 8%;
   }
