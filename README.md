@@ -66,21 +66,52 @@ These are deliberate blanks. Nothing has been invented to fill them.
 
 ## Waitlist form
 
-`src/lib/waitlist.ts` is a **front-end stub**, not a backend:
+The form writes straight to Cloud Firestore from the browser (no Cloud
+Functions, so the free Spark plan works). It collects name, email and phone
+number. Protection is the honeypot, App Check and `firestore.rules`; there is
+no rate limiting.
 
-- It normalises the email, stores entries in `localStorage` under
-  `kaws-academy-waitlist`, and returns `success` or `duplicate`.
-- It waits ~900 ms so loading states can be reviewed.
-- Replace the marked `TODO` with the Firebase callable/REST call. The form only
-  consumes the two result states above; thrown errors become the error state.
+| Protection | Where | Behaviour |
+| --- | --- | --- |
+| Single submit | `WaitlistForm.tsx` | A ref blocks re-entry the instant a submit starts; the button disables and reads “Adding you…”, fields lock until the request settles. |
+| Honeypot | form + `src/lib/waitlist.ts` | Off-screen `website` field. If filled, the form shows success and writes nothing. |
+| App Check | `src/lib/firebase.ts` + console | reCAPTCHA Enterprise token on every Firestore request; enforcement rejects requests that don't come from the site. |
+| No duplicates | `firestore.rules` | Doc id must equal SHA-256 of the lower-cased email (checked in the rules) and docs are create-only, so one email can only ever have one record. Repeats get the “already on the register” state. |
+| Data validation | `firestore.rules` | Only `name`, `email`, `phone`, `createdAt`, all required; name 1–100 chars, email normalised and well-formed, phone in E.164 (`+` and 8–15 digits), timestamp set by the server. |
+| Phone format | `src/lib/waitlist.ts` | Spaces, dashes, dots and brackets are stripped. A bare 10-digit number (or `0` + 10 digits) is stored as `+91…`; other countries need the `+` code. |
 
-The UI handles idle, invalid email, loading, success, duplicate, and network
-error. In development only, you can force states:
+Each signup writes two docs in one transaction: `waitlist/{hash}` (name, email, phone,
+never readable from a browser) and `waitlistKeys/{hash}` (just a timestamp,
+readable one at a time so the form can detect a duplicate). Read signups in the
+Firebase console.
 
-- `?waitlist=error`
-- `?waitlist=duplicate`
+### Set up Firebase
 
-There is no authentication and no server in this build.
+1. Create a Firebase project and a Firestore database. Register a web app.
+2. App Check → register the web app with **reCAPTCHA Enterprise** and add your
+   site's domain to the key.
+3. Copy `.env.example` to `.env.local` and fill in the web app config and the
+   reCAPTCHA Enterprise site key.
+4. Deploy the rules:
+   ```bash
+   npx firebase login
+   npx firebase use <project-id>
+   npx firebase deploy --only firestore:rules
+   ```
+5. App Check → APIs → **Cloud Firestore → Enforce** (after checking the
+   metrics show your site's requests as verified).
+
+### Local development
+
+- Without Firebase config, `npm run dev` uses a `localStorage` stand-in so the
+  UI can be reviewed. A production build without config shows an error rather
+  than dropping signups silently.
+- With config, set `VITE_APPCHECK_DEBUG_TOKEN=true`, copy the debug token the
+  browser console prints into App Check → Manage debug tokens, and paste it into
+  `.env.local`. Set `VITE_USE_FIRESTORE_EMULATOR=true` to use the local emulator.
+- Rules tests (Firestore emulator, needs Java): `npm run test:rules`.
+- Force UI states in development with `?waitlist=error` or
+  `?waitlist=duplicate`.
 
 ## Accessibility and motion
 

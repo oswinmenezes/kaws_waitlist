@@ -1,0 +1,55 @@
+rules_version = '2';
+
+// The browser writes waitlist signups directly. App Check enforcement on
+// Cloud Firestore (set in the Firebase console) blocks requests that don't
+// come from the real site; these rules decide what those requests may do.
+//
+// One signup = two docs written together in one transaction:
+//   waitlist/{key}      name, email, phone, createdAt
+//                                               (never readable from a browser)
+//   waitlistKeys/{key}  createdAt only          (readable one at a time, so the
+//                                                form can say "already registered")
+// {key} must be the SHA-256 of the lower-cased email, so one email can only
+// ever map to one doc, and both docs are create-only: an existing signup can't
+// be overwritten, duplicated or deleted.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function keyFor(email) {
+      return hashing.sha256(email).toHexString().lower();
+    }
+
+    function validSignup(key) {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['name', 'email', 'phone', 'createdAt'])
+        && d.keys().hasAll(['name', 'email', 'phone', 'createdAt'])
+        && d.name is string && d.name.size() > 0 && d.name.size() <= 100
+        && d.name == d.name.trim()
+        && d.email is string && d.email.size() <= 254
+        && d.email == d.email.lower().trim()
+        && d.email.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$')
+        && d.phone is string && d.phone.matches('^\\+[1-9][0-9]{7,14}$')
+        && d.createdAt == request.time
+        && key == keyFor(d.email);
+    }
+
+    match /waitlist/{key} {
+      allow create: if validSignup(key)
+        && existsAfter(/databases/$(database)/documents/waitlistKeys/$(key));
+      allow read, update, delete: if false;
+    }
+
+    match /waitlistKeys/{key} {
+      allow get: if true;
+      allow list: if false;
+      allow create: if request.resource.data.keys().hasOnly(['createdAt'])
+        && request.resource.data.createdAt == request.time
+        && existsAfter(/databases/$(database)/documents/waitlist/$(key));
+      allow update, delete: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

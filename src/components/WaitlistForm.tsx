@@ -2,7 +2,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, Check, Loader2, RotateCcw } from "lucide-react";
 import { useId, useRef, useState, type FormEvent } from "react";
 import { waitlist } from "../content/site";
-import { submitWaitlist } from "../lib/waitlist";
+import { normalisePhone, submitWaitlist, warmUpWaitlist, WaitlistError } from "../lib/waitlist";
 
 type Status = "idle" | "loading" | "success" | "duplicate" | "error";
 
@@ -11,15 +11,30 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 export function WaitlistForm() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState<string | null>(null);
   const nameRef = useRef<HTMLInputElement>(null);
   const emailRef = useRef<HTMLInputElement>(null);
+  const phoneRef = useRef<HTMLInputElement>(null);
+  const honeypotRef = useRef<HTMLInputElement>(null);
+  // Set synchronously on submit, so a double-click or Enter-mash cannot send a
+  // second request before React has re-rendered the disabled button.
+  const submittingRef = useRef(false);
+  const warmedUp = useRef(false);
   const focusOnMount = useRef(false);
   const reduce = useReducedMotion();
   const nameId = useId();
   const emailId = useId();
+  const phoneId = useId();
   const errorId = useId();
+  const honeypotId = useId();
+
+  const warmUp = () => {
+    if (warmedUp.current) return;
+    warmedUp.current = true;
+    warmUpWaitlist();
+  };
 
   const attachName = (node: HTMLInputElement | null) => {
     nameRef.current = node;
@@ -35,10 +50,12 @@ export function WaitlistForm() {
     setError(null);
     setName("");
     setEmail("");
+    setPhone("");
   };
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (submittingRef.current) return;
 
     if (!name.trim()) {
       setError("Enter your name.");
@@ -61,17 +78,41 @@ export function WaitlistForm() {
       return;
     }
 
+    if (!phone.trim()) {
+      setError("Enter your phone number.");
+      setStatus("error");
+      phoneRef.current?.focus();
+      return;
+    }
+
+    if (!normalisePhone(phone)) {
+      setError("Enter a valid phone number, with the country code if outside India.");
+      setStatus("error");
+      phoneRef.current?.focus();
+      return;
+    }
+
+    submittingRef.current = true;
     setStatus("loading");
     setError(null);
 
     try {
-      const result = await submitWaitlist({ name, email });
+      const result = await submitWaitlist({
+        name,
+        email,
+        phone,
+        website: honeypotRef.current?.value ?? "",
+      });
       setStatus(result.status);
-    } catch {
+    } catch (caught) {
       setStatus("error");
-      setError(waitlist.error.body);
+      setError(caught instanceof WaitlistError ? caught.message : waitlist.error.body);
+    } finally {
+      submittingRef.current = false;
     }
   };
+
+  const busy = status === "loading";
 
   const isComplete = status === "success" || status === "duplicate";
   const activeMessage =
@@ -125,8 +166,10 @@ export function WaitlistForm() {
             initial={false}
             exit={reduce ? undefined : { opacity: 0, y: -8 }}
             transition={{ duration: 0.25 }}
-            aria-busy={status === "loading"}
-            className="space-y-5"
+            onFocus={warmUp}
+            onPointerEnter={warmUp}
+            aria-busy={busy}
+            className="relative space-y-5"
           >
             <span className="sr-only" role="status" aria-live="polite">
               {status === "loading" ? "Adding you to the waitlist." : ""}
@@ -155,6 +198,7 @@ export function WaitlistForm() {
                   }
                 }}
                 placeholder={waitlist.form.namePlaceholder}
+                readOnly={busy}
                 aria-invalid={status === "error" && !name.trim()}
                 className="field mt-2"
               />
@@ -184,21 +228,70 @@ export function WaitlistForm() {
                   }
                 }}
                 placeholder={waitlist.form.emailPlaceholder}
+                readOnly={busy}
                 aria-invalid={status === "error" && (!email.trim() || !EMAIL_PATTERN.test(email.trim()))}
                 aria-describedby={error ? errorId : undefined}
                 className="field mt-2"
               />
             </div>
 
+            <div>
+              <label
+                htmlFor={phoneId}
+                className="micro-sm text-ink-soft"
+              >
+                {waitlist.form.phoneLabel}
+              </label>
+              <input
+                ref={phoneRef}
+                id={phoneId}
+                name="phone"
+                type="tel"
+                autoComplete="tel"
+                inputMode="tel"
+                maxLength={20}
+                required
+                value={phone}
+                onChange={(event) => {
+                  setPhone(event.target.value);
+                  if (status === "error") {
+                    setError(null);
+                    setStatus("idle");
+                  }
+                }}
+                placeholder={waitlist.form.phonePlaceholder}
+                readOnly={busy}
+                aria-invalid={status === "error" && !normalisePhone(phone)}
+                aria-describedby={error ? errorId : undefined}
+                className="field mt-2"
+              />
+            </div>
+
+            {/* Honeypot: off-screen and skipped by keyboard and screen readers,
+                so only bots fill it. The server stores nothing when it is set. */}
+            <div className="hp-field" aria-hidden="true">
+              <label htmlFor={honeypotId}>Website</label>
+              <input
+                ref={honeypotRef}
+                id={honeypotId}
+                name="website"
+                type="text"
+                tabIndex={-1}
+                autoComplete="off"
+                defaultValue=""
+              />
+            </div>
+
             <button
               type="submit"
               className="btn mt-2 w-full"
-              disabled={status === "loading"}
+              disabled={busy}
+              aria-disabled={busy}
             >
-              {status === "loading" ? (
+              {busy ? (
                 <>
                   <Loader2 size={16} className="spinner" aria-hidden="true" />
-                  Adding you
+                  Adding you…
                 </>
               ) : (
                 <>

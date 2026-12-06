@@ -245,10 +245,12 @@ export const waitlist = {
     namePlaceholder: "Your name",
     emailLabel: "Email address",
     emailPlaceholder: "you@example.com",
+    phoneLabel: "Phone number",
+    phonePlaceholder: "+91 98765 43210",
     submit: "Join the waitlist",
   },
   steps: [
-    { number: "01", text: "You leave your name and email." },
+    { number: "01", text: "You leave your name, email and phone number." },
     { number: "02", text: "We write when the first cohort opens." },
     { number: "03", text: "You choose the program that fits." },
   ],
