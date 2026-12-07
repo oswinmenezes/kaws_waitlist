@@ -11,7 +11,7 @@ export function Hero() {
   const reduce = useReducedMotion();
 
   return (
-    <section id="top" className="hero">
+    <section id="top" className="hero on-ink">
       <div className="hero-split">
         <div className="hero-main">
           <div className="hero-main-inner">

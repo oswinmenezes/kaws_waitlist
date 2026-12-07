@@ -8,7 +8,7 @@ export function Why() {
   const reduce = useReducedMotion();
 
   return (
-    <section className="on-ink relative overflow-clip bg-ink text-paper">
+    <section id="why" className="on-ink relative overflow-clip bg-ink text-paper">
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
         <Parallax
           className="absolute -right-[12%] top-1/2 w-[min(70vw,46rem)] -translate-y-1/2 text-gold"

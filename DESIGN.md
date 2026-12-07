@@ -12,22 +12,22 @@ confident type, generous margins, and evidence of the hand.
 
 ## Colour
 
+60 / 30 / 10: white ground, deep royal blue structure, gold accent.
+
 | Token | Value | Role |
 | --- | --- | --- |
-| `--color-ink` | `#3338A0` | Primary type, indigo panels, rules |
-| `--color-ink-deep` | `#23275F` | Dense body copy, strong contrast |
-| `--color-ink-soft` | `#5A5D8A` | Secondary copy on paper |
-| `--color-gold` | `#C59560` | Decorative rules, seals, foil marks only |
-| `--color-gold-deep` | `#8A5F2C` | Gold-toned **text** on light surfaces |
-| `--color-gold-soft` | `#E6C9A6` | Gold-toned **text** on indigo |
-| `--color-yellow` | `#FCC61D` | Single high-energy accent (CTA, highlight dot) |
-| `--color-paper` | `#F7F7F7` | Page ground |
-| `--color-paper-warm` | `#FCFAF4` | Document/card surfaces |
+| `--color-paper` | `#FFFFFF` | Bright White (60%): page ground, nav bar, cards |
+| `--color-ink` | `#002060` | Deep Royal Blue (30%): hero, logo, nav links, secondary buttons, Why / Waitlist / Footer panels |
+| `--color-ink-deep` | `#001540` | Dense body copy, ticker strip |
+| `--color-ink-soft` | `#4A5A80` | Secondary copy on white |
+| `--color-yellow` | `#FFD700` | Sophisticated Gold (10%): primary CTA fill |
+| `--color-gold` | `#F0C419` | Metallic gold: icons, rules, guilloche, banner, progress bar |
+| `--color-gold-deep` | `#8A6A00` | Gold-toned **text** on white, CTA shadow |
+| `--color-gold-soft` | `#FFE27A` | Gold-toned **text** on blue |
 
-`#C59560` fails contrast as small text on paper or indigo, so it never carries
-copy. The deep and soft variants exist only for legibility. Yellow is used
-sparingly: primary CTA fills, seal highlight, selection. No gradients are used
-as surface decoration.
+`#F0C419` fails contrast as small text on white, so it never carries copy on
+light grounds; the deep variant exists for that. Primary CTAs are gold; the
+header "Join the waitlist" is the navy secondary style.
 
 ## Typography
 
@@ -44,8 +44,6 @@ Rules:
 - Functional text has an 11px floor; body notes are 12px or larger.
 - Headings use tight tracking and `text-wrap: balance`; paragraphs use
   `text-wrap: pretty`.
-- The footer wordmark is the one oversized typographic gesture: outline
-  “ACADEMY” under solid “KAWS”.
 - Uppercase is reserved for short mono labels, never sentence-length body copy.
 
 ## Layout
@@ -87,7 +85,9 @@ Each section gets a distinct device so the page does not repeat one decoration:
   explicitly labelled, not filled with invented faces.
 - **Waitlist** — a dark indigo “form sheet” with a yellow CTA, set against a
   paper section with registration marks.
-- **Footer** — reversed indigo bar, giant wordmark, guilloche watermark.
+- **Footer** — deep blue panel with a gold top rule: standard logo lockup,
+  tagline and gold CTA; link columns (Academy, Admissions, Follow) with mono
+  gold headings; legal line and back-to-top button; faint guilloche watermark.
 
 ## Decoration system
 

@@ -8,10 +8,10 @@ type SealProps = {
   label?: string;
 };
 
-const INK = "#3338A0";
-const GOLD = "#C59560";
-const YELLOW = "#FCC61D";
-const PAPER = "#F7F7F7";
+const INK = "#002060";
+const GOLD = "#F0C419";
+const YELLOW = "#FFD700";
+const PAPER = "#FFFFFF";
 
 export function Seal({
   className,

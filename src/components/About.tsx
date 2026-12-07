@@ -62,7 +62,7 @@ export function About() {
                 {about.definition.meaning}
               </p>
               <div className="hidden md:col-span-2 md:flex md:justify-end">
-                <BrandMark className="h-24 w-24 text-ink lg:h-28 lg:w-28" />
+                <BrandMark className="h-24 w-24 lg:h-28 lg:w-28" />
               </div>
             </div>
           </div>

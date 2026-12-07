@@ -284,7 +284,7 @@ export function WaitlistForm() {
 
             <button
               type="submit"
-              className="btn mt-2 w-full"
+              className="btn btn--yellow mt-2 w-full"
               disabled={busy}
               aria-disabled={busy}
             >

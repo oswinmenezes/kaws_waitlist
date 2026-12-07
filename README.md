@@ -49,9 +49,12 @@ These are deliberate blanks. Nothing has been invented to fill them.
      their real names, bios, and portraits only when supplied.
    - Do not add generated portraits or invented credentials.
 
-2. **Logo** — `site.logoImage` in `src/content/site.ts` is `null`, so the
-   typographic `BrandMark` is used. Put the supplied file in `public/` and set
-   the path (e.g. `"/kaws-logo.svg"`).
+2. **Logo** — done. The supplied lockup is `public/logo/logo.png`. The
+   header, footer and About section use the K-shield mark cropped from it
+   (`logo-mark.png`, and `logo-mark-light.png` with a white K for navy), and the
+   favicons (`public/favicon.ico`, `public/logo/favicon-*.png`,
+   `apple-touch-icon.png`) are generated from the same crop. Paths live in
+   `site.logo` in `src/content/site.ts`. If the logo changes, regenerate these.
 
 3. **Social links** — `footer.socials` URLs are `null`. They render as
    non-interactive “Soon” labels rather than broken links. Set a URL to turn one

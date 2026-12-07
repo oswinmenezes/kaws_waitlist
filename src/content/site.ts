@@ -14,11 +14,25 @@ export const site = {
   tagline: "A financial crime compliance academy, built around practice.",
   description:
     "A financial crime compliance academy: self-paced courses, a simulation lab, the CGKAA live certification and career support.",
-  /** PLACEHOLDER: drop the supplied logo file in /public and set this path. */
-  logoImage: null as string | null,
+  /**
+   * logo.png is the supplied full lockup. The mark files are the K-shield
+   * cropped from it (light = white K for navy backgrounds); favicons in
+   * public/logo are generated from the same crop.
+   */
+  logo: {
+    full: "/logo/logo.png",
+    mark: "/logo/logo-mark.png",
+    markLight: "/logo/logo-mark-light.png",
+  },
 };
 
 export const nav = {
+  links: [
+    { label: "Academy", href: "#academy" },
+    { label: "Programs", href: "#learning" },
+    { label: "Why KAWS", href: "#why" },
+    { label: "Founders", href: "#founders" },
+  ],
   cta: { label: "Join the waitlist", href: "#waitlist" },
 };
 
@@ -275,7 +289,15 @@ export const footer = {
       links: [
         { label: "The academy", href: "#academy" },
         { label: "Programs", href: "#learning" },
+        { label: "Why KAWS", href: "#why" },
         { label: "Founders", href: "#founders" },
+      ],
+    },
+    {
+      title: "Admissions",
+      links: [
+        { label: "Join the waitlist", href: "#waitlist" },
+        { label: "Founding cohort 2026", href: "#waitlist" },
       ],
     },
   ],
