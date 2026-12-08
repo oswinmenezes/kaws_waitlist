@@ -1,55 +1,654 @@
 rules_version = '2';
 
-// The browser writes waitlist signups directly. App Check enforcement on
-// Cloud Firestore (set in the Firebase console) blocks requests that don't
-// come from the real site; these rules decide what those requests may do.
-//
-// One signup = two docs written together in one transaction:
-//   waitlist/{key}      name, email, phone, createdAt
-//                                               (never readable from a browser)
-//   waitlistKeys/{key}  createdAt only          (readable one at a time, so the
-//                                                form can say "already registered")
-// {key} must be the SHA-256 of the lower-cased email, so one email can only
-// ever map to one doc, and both docs are create-only: an existing signup can't
-// be overwritten, duplicated or deleted.
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    function keyFor(email) {
+    // =========================================================
+    // AUTH HELPERS
+    // =========================================================
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return signedIn() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return signedIn()
+        && request.auth.token.email != null
+        && exists(
+          /databases/$(database)/documents/admins/$(request.auth.token.email)
+        );
+    }
+
+    function courseIsPublished(domainId, courseCode) {
+      return get(
+        /databases/$(database)/documents/courses/$(domainId)/courseList/$(courseCode)
+      ).data.status == "published";
+    }
+
+
+    // =========================================================
+    // ADMINS
+    // =========================================================
+
+    match /admins/{adminEmail} {
+
+      // Admin can see admin records.
+      // A signed-in user can see only their own admin record.
+      allow get: if isAdmin()
+                 || (
+                   signedIn()
+                   && request.auth.token.email == adminEmail
+                 );
+
+      // Only admins can list admins.
+      allow list: if isAdmin();
+
+      // Only admins can create/update/delete admins.
+      allow create, update, delete: if isAdmin();
+    }
+
+
+    // =========================================================
+    // WAITLIST
+    // =========================================================
+    //
+    // The waitlist site (no sign-in) can do exactly one thing:
+    // create a new signup. App Check (enforced in the console)
+    // makes sure the request comes from the real site.
+    //
+    //   waitlist/{key}
+    //     name, email, consent, policyVersion, status, createdAt
+    //
+    // {key} must be the SHA-256 of the lower-cased email, so each
+    // email maps to exactly one doc. Writing to an id that already
+    // exists counts as an update, which the public can't do, so a
+    // second signup for the same email (even at the same moment)
+    // is refused and an existing one can't be overwritten.
+    //
+    // The public create uses no get()/exists() lookups: a signup
+    // costs one write and zero reads. Only admins can read, list,
+    // change or delete signups.
+
+    function waitlistKeyFor(email) {
       return hashing.sha256(email).toHexString().lower();
     }
 
-    function validSignup(key) {
+    function validWaitlistSignup(key) {
       let d = request.resource.data;
-      return d.keys().hasOnly(['name', 'email', 'phone', 'createdAt'])
-        && d.keys().hasAll(['name', 'email', 'phone', 'createdAt'])
-        && d.name is string && d.name.size() > 0 && d.name.size() <= 100
+      return d.keys().hasOnly(['name', 'email', 'consent', 'policyVersion', 'status', 'createdAt'])
+        && d.keys().hasAll(['name', 'email', 'consent', 'policyVersion', 'status', 'createdAt'])
+        && d.name is string && d.name.size() >= 2 && d.name.size() <= 80
         && d.name == d.name.trim()
+        // No links or markup in names: the usual payload of form spam.
+        && !d.name.lower().matches('.*(https?:|www[.]|[<>{}@/\\\\]).*')
         && d.email is string && d.email.size() <= 254
         && d.email == d.email.lower().trim()
         && d.email.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$')
-        && d.phone is string && d.phone.matches('^\\+[1-9][0-9]{7,14}$')
+        && d.consent == true
+        && d.policyVersion is string && d.policyVersion.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        // The public can't create an approved/admin-controlled entry.
+        && d.status == "pending"
         && d.createdAt == request.time
-        && key == keyFor(d.email);
+        && key == waitlistKeyFor(d.email);
     }
 
     match /waitlist/{key} {
-      allow create: if validSignup(key)
-        && existsAfter(/databases/$(database)/documents/waitlistKeys/$(key));
-      allow read, update, delete: if false;
+
+      // Anyone (the waitlist site) can submit a valid, new entry.
+      allow create: if validWaitlistSignup(key);
+
+      // Only admins can read the waitlist.
+      allow get, list: if isAdmin();
+
+      // Only admins can modify/delete.
+      allow update, delete: if isAdmin();
     }
 
-    match /waitlistKeys/{key} {
-      allow get: if true;
-      allow list: if false;
-      allow create: if request.resource.data.keys().hasOnly(['createdAt'])
-        && request.resource.data.createdAt == request.time
-        && existsAfter(/databases/$(database)/documents/waitlist/$(key));
-      allow update, delete: if false;
+
+    // =========================================================
+    // BLOGS
+    // =========================================================
+
+    match /blogs/{blogId} {
+
+      // Anyone can read published blogs.
+      // Admins can read all blogs.
+      allow get: if isAdmin()
+                 || resource.data.status == "published";
+
+      allow list: if isAdmin()
+                  || resource.data.status == "published";
+
+      // Admin-only management.
+      allow create, update, delete: if isAdmin();
     }
 
-    match /{document=**} {
-      allow read, write: if false;
+
+    // =========================================================
+    // COURSES / DOMAINS
+    // =========================================================
+
+    match /courses/{domainId} {
+
+      // Course domains are publicly visible.
+      allow get, list: if true;
+
+      // Only admins manage domains.
+      allow create, update, delete: if isAdmin();
+
+
+      // =======================================================
+      // COURSE LIST
+      // =======================================================
+
+      match /courseList/{courseCode} {
+
+        // Admins can read everything.
+        // Public users can read only published courses.
+        allow get: if isAdmin()
+                   || resource.data.status == "published";
+
+        allow list: if isAdmin()
+                    || resource.data.status == "published";
+
+        // Admin-only course management.
+        allow create, update, delete: if isAdmin();
+
+
+        // =====================================================
+        // SECTIONS
+        // =====================================================
+
+        match /sections/{sectionId} {
+
+          allow get: if isAdmin()
+                     || courseIsPublished(domainId, courseCode);
+
+          allow list: if isAdmin()
+                      || courseIsPublished(domainId, courseCode);
+
+          allow create, update, delete: if isAdmin();
+        }
+
+
+        // =====================================================
+        // IMAGE DATA
+        // =====================================================
+
+        match /imageData/{imageId} {
+
+          allow get: if isAdmin()
+                     || courseIsPublished(domainId, courseCode);
+
+          allow list: if isAdmin()
+                      || courseIsPublished(domainId, courseCode);
+
+          allow create, update, delete: if isAdmin();
+
+
+          // ===================================================
+          // IMAGE CHUNKS
+          // ===================================================
+
+          match /chunks/{chunkId} {
+
+            allow get: if isAdmin()
+                       || courseIsPublished(domainId, courseCode);
+
+            allow list: if isAdmin()
+                        || courseIsPublished(domainId, courseCode);
+
+            allow create, update, delete: if isAdmin();
+          }
+        }
+
+
+        // =====================================================
+        // PAGES
+        // =====================================================
+
+        match /pages/{pageId} {
+
+          allow get: if isAdmin()
+                     || courseIsPublished(domainId, courseCode);
+
+          allow list: if isAdmin()
+                      || courseIsPublished(domainId, courseCode);
+
+          allow create, update, delete: if isAdmin();
+        }
+
+
+        // =====================================================
+        // QUIZZES
+        // =====================================================
+
+        match /quiz/{quizId} {
+
+          allow get: if isAdmin()
+                     || courseIsPublished(domainId, courseCode);
+
+          allow list: if isAdmin()
+                      || courseIsPublished(domainId, courseCode);
+
+          allow create, update, delete: if isAdmin();
+        }
+      }
     }
+
+
+    // =========================================================
+    // USERS
+    // =========================================================
+
+    match /users/{userId} {
+
+      // User can read own profile.
+      // Admin can read any profile.
+      allow get: if isOwner(userId) || isAdmin();
+
+      // Only admins can list all users.
+      allow list: if isAdmin();
+
+
+      // -------------------------------------------------------
+      // CREATE
+      // -------------------------------------------------------
+
+      allow create: if isOwner(userId);
+
+
+      // -------------------------------------------------------
+      // USER PROFILE UPDATE
+      // -------------------------------------------------------
+
+      // User can modify only normal profile fields.
+      //
+      // Sensitive fields such as role/uid cannot be changed
+      // by the user.
+      allow update: if isOwner(userId)
+                    && request.resource.data.uid == resource.data.uid
+                    && request.resource.data.diff(resource.data)
+                       .affectedKeys()
+                       .hasOnly([
+                         "displayName",
+                         "photoURL",
+                         "phone",
+                         "bio",
+                         "college",
+                         "branch",
+                         "year",
+                         "skills",
+                         "updatedAt"
+                       ]);
+
+      // Admin can manage users.
+      allow update, delete: if isAdmin();
+
+
+      // =======================================================
+      // COURSE PROGRESS
+      // =======================================================
+
+      match /courseProgress/{courseCode} {
+
+        // Student can access their own progress.
+        // Admins can access all progress.
+        allow get, list: if isOwner(userId) || isAdmin();
+
+        // Student can create progress only for themselves.
+        allow create: if isOwner(userId)
+                      && request.resource.data.userId == request.auth.uid;
+
+        // Student can update their own progress.
+        allow update: if isOwner(userId)
+                      && request.resource.data.userId == request.auth.uid;
+
+        // Admins can manage progress.
+        allow write: if isAdmin();
+      }
+
+
+      // =======================================================
+      // ENROLLMENTS
+      // =======================================================
+
+      match /enrollments/{enrollmentId} {
+
+        // Student can view own enrollment.
+        // Admin can view all.
+        allow get, list: if isOwner(userId) || isAdmin();
+
+        // Enrollment should be created by trusted backend/admin.
+        allow create, update, delete: if isAdmin();
+      }
+
+
+      // =======================================================
+      // CERTIFICATES
+      // =======================================================
+
+      match /certificates/{certificateId} {
+
+        // Student can view own certificates.
+        // Admin can view all.
+        allow get, list: if isOwner(userId) || isAdmin();
+
+        // Certificate generation is trusted/admin operation.
+        allow create, update, delete: if isAdmin();
+      }
+    }
+
+
+    // =========================================================
+    // PROMOTIONS / COUPONS
+    // =========================================================
+
+    match /promotions/{promotionId} {
+
+      // -------------------------------------------------------
+      // ADMIN READ
+      // -------------------------------------------------------
+
+      allow list: if isAdmin();
+
+      // Admin can read all promotions.
+      //
+      // Active promotions can also be read by users for
+      // coupon validation.
+      allow get: if isAdmin()
+                 || (
+                   resource.data.status == "active"
+                   && request.time >= resource.data.startDate
+                   && request.time <= resource.data.endDate
+                 );
+
+
+      // -------------------------------------------------------
+      // CREATE PROMOTION
+      // -------------------------------------------------------
+
+      allow create: if isAdmin()
+                    && request.resource.data.name is string
+                    && request.resource.data.code is string
+                    && request.resource.data.code.size() >= 3
+                    && request.resource.data.code.size() <= 40
+                    && request.resource.data.discountType
+                       in ["percentage", "fixed"]
+                    && request.resource.data.discountValue is number
+                    && request.resource.data.discountValue > 0
+                    && request.resource.data.applicableTo is string
+                    && request.resource.data.minimumPurchase is number
+                    && request.resource.data.minimumPurchase >= 0
+                    && request.resource.data.maximumDiscount is number
+                    && request.resource.data.maximumDiscount >= 0
+                    && request.resource.data.usageLimit is number
+                    && request.resource.data.usageLimit >= 0
+                    && request.resource.data.perUserLimit is number
+                    && request.resource.data.perUserLimit >= 1
+                    && request.resource.data.startDate is timestamp
+                    && request.resource.data.endDate is timestamp
+                    && request.resource.data.endDate >
+                       request.resource.data.startDate
+                    && request.resource.data.usedCount == 0
+                    && request.resource.data.status
+                       in [
+                         "active",
+                         "paused",
+                         "scheduled",
+                         "expired"
+                       ];
+
+
+      // -------------------------------------------------------
+      // UPDATE PROMOTION
+      // -------------------------------------------------------
+
+      allow update: if isAdmin()
+                    && request.resource.data.code ==
+                       resource.data.code
+                    && request.resource.data.usedCount >=
+                       resource.data.usedCount;
+
+
+      // -------------------------------------------------------
+      // DELETE PROMOTION
+      // -------------------------------------------------------
+
+      allow delete: if isAdmin();
+    }
+
+
+    // =========================================================
+    // PAYMENTS
+    // =========================================================
+
+    match /payments/{paymentId} {
+
+      // User can view their own payment.
+      // Admin can view everything.
+      allow get, list: if isAdmin()
+                      || (
+                        signedIn()
+                        && resource.data.userId == request.auth.uid
+                      );
+
+      // Payment records are trusted/backend controlled.
+      allow create, update, delete: if isAdmin();
+    }
+
+
+    // =========================================================
+    // TRANSACTIONS
+    // =========================================================
+
+    match /transactions/{transactionId} {
+
+      // User can view own transactions.
+      // Admin can view everything.
+      allow get, list: if isAdmin()
+                      || (
+                        signedIn()
+                        && resource.data.userId == request.auth.uid
+                      );
+
+      // Financial records cannot be created by normal clients.
+      allow create, update, delete: if isAdmin();
+    }
+
+
+    // =========================================================
+    // INVOICES
+    // =========================================================
+
+    match /invoices/{invoiceId} {
+
+      // User can view own invoices.
+      // Admin can view everything.
+      allow get, list: if isAdmin()
+                      || (
+                        signedIn()
+                        && resource.data.userId == request.auth.uid
+                      );
+
+      // Admin/backend only.
+      allow create, update, delete: if isAdmin();
+    }
+
+
+    // =========================================================
+    // REFUNDS
+    // =========================================================
+
+    match /refunds/{refundId} {
+
+      // User can see own refund.
+      // Admin can see all refunds.
+      allow get, list: if isAdmin()
+                      || (
+                        signedIn()
+                        && resource.data.userId == request.auth.uid
+                      );
+
+      // Refund operations are admin/backend controlled.
+      allow create, update, delete: if isAdmin();
+    }
+
+
+    // =========================================================
+    // PAYMENT ORDERS
+    // =========================================================
+
+    match /paymentOrders/{orderId} {
+
+      // Users can view their own payment order.
+      // Admins can view all payment orders.
+      allow get, list: if isAdmin()
+                      || (
+                        signedIn()
+                        && resource.data.userId == request.auth.uid
+                      );
+
+      // Payment orders are created/updated only by trusted backend/admin.
+      allow create, update, delete: if isAdmin();
+    }
+
+
+    // =========================================================
+    // PROMOTION REDEMPTIONS
+    // =========================================================
+
+    match /promotionRedemptions/{redemptionId} {
+
+      // Admins can view redemption records.
+      allow get, list: if isAdmin();
+
+      // Only trusted backend/admin can create or modify redemptions.
+      allow create, update, delete: if isAdmin();
+    }
+
+
+    // =========================================================
+    // PROMOTION USAGE
+    // =========================================================
+
+    match /promotionUsage/{usageId} {
+
+      // Admins can view usage records.
+      allow get, list: if isAdmin();
+
+      // Only trusted backend/admin can modify usage counters.
+      allow create, update, delete: if isAdmin();
+    }
+
+
+    // =========================================================
+    // ANNOUNCEMENTS
+    // =========================================================
+
+    match /announcements/{announcementId} {
+
+      // Published announcements are public.
+      allow get: if isAdmin()
+                 || resource.data.status == "published";
+
+      allow list: if isAdmin()
+                  || resource.data.status == "published";
+
+      // Admin-only management.
+      allow create, update, delete: if isAdmin();
+    }
+
+
+    // =========================================================
+    // NOTIFICATIONS
+    // =========================================================
+
+    match /notifications/{notificationId} {
+
+      // Users can read their own notifications.
+      allow get, list: if isAdmin()
+                      || (
+                        signedIn()
+                        && resource.data.userId == request.auth.uid
+                      );
+
+      // User can only change read state.
+      allow update: if signedIn()
+                    && resource.data.userId == request.auth.uid
+                    && request.resource.data.userId ==
+                       resource.data.userId
+                    && request.resource.data.diff(resource.data)
+                       .affectedKeys()
+                       .hasOnly([
+                         "read",
+                         "readAt"
+                       ]);
+
+      // Admin/backend creates notifications.
+      allow create, delete: if isAdmin();
+    }
+
+
+    // =========================================================
+    // RESOURCES
+    // =========================================================
+
+    match /resources/{resourceId} {
+
+      // Published resources are public.
+      allow get: if isAdmin()
+                 || resource.data.status == "published";
+
+      allow list: if isAdmin()
+                  || resource.data.status == "published";
+
+      // Admin-only management.
+      allow create, update, delete: if isAdmin();
+    }
+
+
+    // =========================================================
+    // REPORTS
+    // =========================================================
+
+    match /reports/{reportId} {
+
+      // Reports contain platform/business information.
+      allow read, write: if isAdmin();
+    }
+
+
+    // =========================================================
+    // ANALYTICS
+    // =========================================================
+
+    match /analytics/{analyticsId} {
+
+      // Admin-only.
+      allow read, write: if isAdmin();
+    }
+
+
+    // =========================================================
+    // SETTINGS
+    // =========================================================
+
+    match /settings/{settingId} {
+
+      // Platform settings are admin-only.
+      allow read, write: if isAdmin();
+    }
+
+
+    // =========================================================
+    // DEFAULT DENY
+    // =========================================================
+
+    // Anything not explicitly matched above is denied.
   }
 }

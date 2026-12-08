@@ -79,10 +79,9 @@ Each section gets a distinct device so the page does not repeat one decoration:
 - **Learning** — numbered syllabus rows that expand, plus an indigo panel for
   the “where the work leads” note.
 - **Why** — inverted indigo field with gold hairlines, no cards or icon grid.
-- **Founders** — three equal plates. Siddarth Shenoy's plate carries his real
-  photograph (`public/images/siddarth-shenoy.*`, 371×464, cropped from a
-  supplied image); the two unpublished co-founders keep monograms and are
-  explicitly labelled, not filled with invented faces.
+- **Leadership** — two plates side by side (stacked on mobile). Siddarth
+  Shenoy's carries his real photograph and a first-person quote; Saranya E's
+  plate stays blank (neutral silhouette) until a real photo is supplied.
 - **Waitlist** — a dark indigo “form sheet” with a yellow CTA, set against a
   paper section with registration marks.
 - **Footer** — deep blue panel with a gold top rule: standard logo lockup,
@@ -141,10 +140,10 @@ and reveals content immediately. The hero book stays open on its first spread. H
 
 The design deliberately leaves holes rather than inventing proof:
 
-- One confirmed founder; two co-founders marked “Name to be announced”.
+- Leadership: Siddarth Shenoy and Saranya E, as supplied. No invented faces.
 - No invented portraits, testimonials, learner counts, prices, or accreditation
   claims. The only photograph is the founder's own, in the Founders section.
 - Social accounts render as “Soon” until URLs exist.
-- No contact details are published.
+- Contact details are the supplied email and phone only.
 
 See `README.md` for the exact replacement points.

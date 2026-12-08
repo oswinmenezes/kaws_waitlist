@@ -3,8 +3,8 @@ import { Footer } from "./components/Footer";
 import { Founders } from "./components/Founders";
 import { Hero } from "./components/Hero";
 import { Learning } from "./components/Learning";
-import { RegistrationBanner } from "./components/RegistrationBanner";
 import { SiteHeader } from "./components/SiteHeader";
+import { RegistrationBanner } from "./components/RegistrationBanner";
 import { Waitlist } from "./components/Waitlist";
 import { Why } from "./components/Why";
 

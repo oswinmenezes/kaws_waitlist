@@ -40,7 +40,7 @@ export function Logo({
     <span className={`inline-flex items-center gap-2.5 ${className}`}>
       <BrandMark className={markClassName} light={light} />
       <span className={`wordmark ${labelClassName}`}>
-        <strong>KAWS</strong> <span>Academy</span>
+        <strong>KAWS<sup className="wordmark-reg">®</sup></strong> <span>Academy</span>
       </span>
     </span>
   );

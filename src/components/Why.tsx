@@ -1,7 +1,7 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { why } from "../content/site";
 import { Guilloche } from "./Guilloche";
-import { Parallax, SectionRule, TiltCard, WordsReveal } from "./Motion";
+import { Parallax, SectionRule, WordsReveal } from "./Motion";
 import { Reveal } from "./Reveal";
 
 export function Why() {
@@ -48,8 +48,7 @@ export function Why() {
         <div className="mt-16 grid gap-5 md:grid-cols-3 lg:mt-20">
           {why.pillars.map((pillar, index) => (
             <Reveal key={pillar.title} delay={index * 0.12} variant="fall">
-              <TiltCard>
-                <article className="group relative h-full border border-paper/15 bg-paper/[0.03] p-7 backdrop-blur-[1px] transition-colors duration-300 hover:border-gold/60 hover:bg-paper/[0.06] md:p-8">
+                <article className="group relative h-full border border-paper/15 bg-paper/[0.03] p-7 backdrop-blur-[1px] transition-[border-color,box-shadow] duration-300 hover:border-gold hover:shadow-[inset_0_0_0_1px_var(--color-gold)] md:p-8">
                   <span
                     className="mb-8 block h-px w-10 bg-gold transition-all duration-300 group-hover:w-16 group-hover:bg-yellow"
                     aria-hidden="true"
@@ -60,11 +59,7 @@ export function Why() {
                   <p className="mt-5 max-w-[42ch] text-sm leading-relaxed text-paper/70">
                     {pillar.body}
                   </p>
-                  <span className="pointer-events-none absolute right-5 top-5 font-display text-5xl leading-none text-paper/[0.05] transition-colors duration-300 group-hover:text-gold/15">
-                    0{index + 1}
-                  </span>
                 </article>
-              </TiltCard>
             </Reveal>
           ))}
         </div>

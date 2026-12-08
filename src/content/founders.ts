@@ -1,62 +1,43 @@
 /**
- * Founder content.
+ * Leadership content, as supplied by KAWS Academy.
  *
- * Only Siddarth Shenoy is confirmed. The two co-founders' names, portraits,
- * backgrounds, and achievements are deliberately unknown. Leave these as
- * clearly marked placeholders until each founder supplies their own details
- * and a real photograph. Never substitute generated faces or invented bios.
+ * Saranya E has no photograph yet: her plate stays blank until a real one is
+ * supplied. Never substitute a generated face.
  */
 
 export type Founder = {
   id: string;
-  /** Null means the founder has not supplied a name yet. */
-  name: string | null;
+  name: string;
   role: string;
-  monogram: string;
-  /** A real photograph supplied by the founder; the monogram shows without one. */
+  /** A real photograph supplied by the person; the plate stays blank without one. */
   photo?: { webp: string; jpg: string; alt: string };
+  /** Rendered as a first-person quote when true. */
+  quote?: boolean;
   bio: string;
-  tags: string[];
-  /** "confirmed" gets a full editorial plate; "placeholder" gets a waiting plate. */
-  status: "confirmed" | "placeholder";
 };
 
 export const founders = {
-  heading: "The people behind the register.",
+  heading: "Leadership team.",
   intro:
-    "KAWS Academy is founded by Siddarth Shenoy and two co-founders. The co-founders’ profiles and portraits are being prepared for launch.",
+    "KAWS® Academy is led by practitioners from AML, KYC and financial crime operations, who teach the work the way it is done.",
   people: [
     {
       id: "siddarth-shenoy",
       name: "Siddarth Shenoy",
-      role: "Founder & Instructor",
-      monogram: "SS",
+      role: "Founder & CEO",
       photo: {
         webp: "/images/siddarth-shenoy.webp",
         jpg: "/images/siddarth-shenoy.jpg",
-        alt: "Siddarth Shenoy, founder of KAWS Academy, in a navy blazer",
+        alt: "Siddarth Shenoy, founder and CEO of KAWS Academy, in a navy blazer",
       },
-      bio: "A financial-crime compliance instructor and the founder of KAWS Academy. He holds the Globally Certified Financial Crime Compliance Investigator and International KYC Specialist (IKYCA) credentials, and has taught compliance and sold courses to working professionals.",
-      tags: ["FCC Investigator", "IKYCA KYC", "Instructor"],
-      status: "confirmed",
+      quote: true,
+      bio: "With over 6 years of experience in AML, KYC, and financial crime operations, I’ve seen firsthand the need for practical knowledge. My mission is to simplify these complex domains and open doors for the next generation of compliance professionals.",
     },
     {
-      id: "co-founder-01",
-      name: null,
-      role: "Co-founder",
-      monogram: "C1",
-      bio: "Profile and portrait to be published with the founding cohort.",
-      tags: ["Profile forthcoming"],
-      status: "placeholder",
-    },
-    {
-      id: "co-founder-02",
-      name: null,
-      role: "Co-founder",
-      monogram: "C2",
-      bio: "Profile and portrait to be published with the founding cohort.",
-      tags: ["Profile forthcoming"],
-      status: "placeholder",
+      id: "saranya-e",
+      name: "Saranya E",
+      role: "AML Specialist & Mentor",
+      bio: "An AML specialist and dedicated mentor, Saranya translates complex global cases into actionable learning experiences.",
     },
   ] satisfies Founder[],
 };

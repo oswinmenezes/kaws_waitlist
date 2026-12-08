@@ -53,13 +53,13 @@ export function About() {
             />
             <div className="grid gap-6 md:grid-cols-12 md:items-start md:gap-10">
               <div className="md:col-span-4">
-                <p className="display text-3xl leading-none md:text-4xl">
-                  {about.definition.term}
-                </p>
+                <h3 className="display text-3xl leading-none md:text-4xl">
+                  {about.mission.heading}
+                </h3>
                 <div className="mt-5 h-px w-12 bg-gold" aria-hidden="true" />
               </div>
               <p className="body-lg max-w-[38rem] text-ink-soft md:col-span-6">
-                {about.definition.meaning}
+                {about.mission.body}
               </p>
               <div className="hidden md:col-span-2 md:flex md:justify-end">
                 <BrandMark className="h-24 w-24 lg:h-28 lg:w-28" />

@@ -8,12 +8,19 @@
  */
 
 export const site = {
-  name: "KAWS Academy",
+  name: "KAWS® Academy",
   shortName: "KAWS",
   founded: 2026,
-  tagline: "A financial crime compliance academy, built around practice.",
+  tagline:
+    "Making Financial Crime Compliance easier. Master AML, KYC & Sanctions with real-world training.",
   description:
-    "A financial crime compliance academy: self-paced courses, a simulation lab, the CGKAA live certification and career support.",
+    "The leading platform for mastering Financial Crime Compliance. Practical training for future-ready professionals.",
+  contact: {
+    email: "kawsacademy@gmail.com",
+    phone: "+91 9962017206",
+    /** tel: links need the number without spaces. */
+    phoneHref: "tel:+919962017206",
+  },
   /**
    * logo.png is the supplied full lockup. The mark files are the K-shield
    * cropped from it (light = white K for navy backgrounds); favicons in
@@ -31,17 +38,26 @@ export const nav = {
     { label: "Academy", href: "#academy" },
     { label: "Programs", href: "#learning" },
     { label: "Why KAWS", href: "#why" },
-    { label: "Founders", href: "#founders" },
+    { label: "Leadership", href: "#founders" },
   ],
   cta: { label: "Join the waitlist", href: "#waitlist" },
 };
 
 export const hero = {
   /** Editorial line breaks are authored, not left to the browser. */
-  headline: ["Learn financial", "crime compliance", "by doing it."],
+  headline: ["Making financial", "crime compliance", "easier."],
   /** A trailing “.” in a line renders as the gold full stop. */
   subhead:
-    "Self-paced courses in KYC, AML and sanctions, a simulation lab for alert investigations and SAR drafting, a live certification, and career support to help you land the role.",
+    "Master AML, KYC & Sanctions with real-world training. The leading platform for mastering Financial Crime Compliance: practical training for future-ready professionals.",
+  highlights: [
+    { value: "100+", label: "Modules" },
+    { value: "11", label: "Specializations" },
+    { value: "6+", label: "Years expertise" },
+  ],
+  actions: {
+    primary: { label: "Join now", href: "#waitlist" },
+    secondary: { label: "Explore courses", href: "#learning" },
+  },
   ticker: [
     "KYC",
     "AML",
@@ -69,8 +85,8 @@ export const heroBook = {
   pages: [
     {
       kind: "title",
-      heading: "KAWS Academy",
-      body: "Learning, practice, certification and careers in financial crime compliance.",
+      heading: "KAWS® Academy",
+      body: "Simplifying Financial Crime Compliance through practical learning and real-world insights.",
     },
     {
       kind: "text",
@@ -113,8 +129,8 @@ export const heroBook = {
       kind: "person",
       heading: "Your instructor",
       name: "Siddarth Shenoy",
-      role: "Founder, GCFCI and IKYCA",
-      body: "A financial crime compliance practitioner who has taught compliance to working professionals.",
+      role: "Founder & CEO",
+      body: "Over 6 years of experience in AML, KYC and financial crime operations.",
     },
     {
       kind: "text",
@@ -127,17 +143,16 @@ export const heroBook = {
 };
 
 export const about = {
-  heading: "A financial crime compliance academy, built around practice.",
-  lead: "KAWS Academy trains the people who keep the record straight: the analyst reviewing an alert, the investigator tracing an owner, the student preparing for a first role.",
+  heading: "Simplifying financial crime compliance.",
+  lead: "Through practical learning, real-world insights, and career-focused guidance.",
+  mission: {
+    heading: "Our mission",
+    body: "KAWS® Academy was founded to bridge the critical gap between academic theory and real-world financial crime compliance. In an evolving regulatory landscape, we provide structured, hands-on training that empowers learners to step into global banking roles with confidence.",
+  },
   body: [
     "Learning runs in levels, from self-paced courses and micro-modules to a 30-hour live certification. Between them sits a simulation lab where you investigate alerts, draft SARs and map beneficial owners, so the skill is practised, not just read about.",
     "Assessments lead to certificates with unique IDs that anyone can verify. The Career Accelerator helps turn the training into a role, Insights keeps you current on regulation, FATF developments, sanctions and enforcement, and organisations can book the same training for their teams.",
   ],
-  definition: {
-    term: "KAWS Academy",
-    meaning:
-      "A financial crime compliance academy: learning, practical simulations, professional certification and career development, in one place.",
-  },
   beliefs: [
     "The work is a craft.",
     "Access should not depend on an employer's budget.",
@@ -155,16 +170,16 @@ export type LearningModule = {
 };
 
 export const learning = {
-  heading: "Six ways in to the work.",
+  heading: "Programs & offerings.",
   intro:
-    "KAWS Academy is built on six programs, from the first module to the first interview.",
+    "Seven ways to learn with KAWS® Academy, from your first module to your first role, and training for whole teams.",
   modules: [
     {
       id: "self-paced",
       number: "01",
-      title: "Self-paced FCC programs",
+      title: "FCC Programs",
       description:
-        "Online courses, micro-modules and certifications you take at your own pace, around a full-time job.",
+        "Structured programs designed to help learners build strong technical and practical skills.",
       topics: ["KYC", "AML", "CDD and EDD", "Sanctions", "Transaction monitoring"],
     },
     {
@@ -172,7 +187,7 @@ export const learning = {
       number: "02",
       title: "Simulation Lab",
       description:
-        "Practise on realistic cases before you meet them on the job.",
+        "Hands-on learning environment where users can practice real-world scenarios and workflows.",
       topics: [
         "Case studies",
         "Alert investigations",
@@ -181,31 +196,11 @@ export const learning = {
       ],
     },
     {
-      id: "cgkaa",
-      number: "03",
-      title: "CGKAA live program",
-      description:
-        "Certified Global KYC AML Analyst: a 30-hour, instructor-led program.",
-      topics: ["30 hours, live", "Instructor-led", "Assessed", "Verifiable certificate"],
-    },
-    {
-      id: "certification",
-      number: "04",
-      title: "Certification and verification",
-      description:
-        "Assessments and automated certificates, each with a unique ID that anyone can verify publicly.",
-      topics: [
-        "Assessments",
-        "Automated certificates",
-        "Unique certificate IDs",
-        "Public verification",
-      ],
-    },
-    {
       id: "career",
-      number: "05",
+      number: "03",
       title: "Career Accelerator",
-      description: "Support for turning the training into a role.",
+      description:
+        "Focused training to prepare students for careers through projects, guidance, and skill building.",
       topics: [
         "Interview preparation",
         "Resume building",
@@ -214,11 +209,41 @@ export const learning = {
       ],
     },
     {
+      id: "cgkaa",
+      number: "04",
+      title: "CGKAA (Live Program)",
+      description:
+        "Interactive live sessions that help learners stay engaged and learn directly in real time.",
+      topics: ["30 hours, live", "Instructor-led", "Assessed", "Verifiable certificate"],
+    },
+    {
+      id: "insights",
+      number: "05",
+      title: "Insights",
+      description:
+        "Access valuable knowledge, updates, and ideas that support continuous learning and growth.",
+      topics: ["Regulation", "FATF developments", "Sanctions", "Enforcement"],
+    },
+    {
       id: "corporate",
       number: "06",
-      title: "Corporate training",
-      description: "Customised training for compliance teams in organisations.",
+      title: "Corporate Training",
+      description:
+        "Professional training solutions designed for teams and organizations to upskill effectively.",
       topics: ["KYC", "AML", "Transaction monitoring", "Sanctions"],
+    },
+    {
+      id: "one-to-one",
+      number: "07",
+      title: "1:1 Sessions",
+      description:
+        "Book a private session with a KAWS mentor for personal guidance, doubt clearing and career mentoring at a time that suits you.",
+      topics: [
+        "Book a 1:1 slot",
+        "Personal mentoring",
+        "Career guidance",
+        "Doubt clearing",
+      ],
     },
   ] satisfies LearningModule[],
   careers: {
@@ -259,12 +284,10 @@ export const waitlist = {
     namePlaceholder: "Your name",
     emailLabel: "Email address",
     emailPlaceholder: "you@example.com",
-    phoneLabel: "Phone number",
-    phonePlaceholder: "+91 98765 43210",
     submit: "Join the waitlist",
   },
   steps: [
-    { number: "01", text: "You leave your name, email and phone number." },
+    { number: "01", text: "You leave your name and email address." },
     { number: "02", text: "We write when the first cohort opens." },
     { number: "03", text: "You choose the program that fits." },
   ],
@@ -290,7 +313,7 @@ export const footer = {
         { label: "The academy", href: "#academy" },
         { label: "Programs", href: "#learning" },
         { label: "Why KAWS", href: "#why" },
-        { label: "Founders", href: "#founders" },
+        { label: "Leadership", href: "#founders" },
       ],
     },
     {
@@ -307,5 +330,10 @@ export const footer = {
     { label: "Instagram", url: null as string | null },
     { label: "YouTube", url: null as string | null },
   ],
-  legal: "© 2026 KAWS Academy. All rights reserved.",
+  legal: "© 2026 KAWS® Academy. All rights reserved.",
+  /** Content lives in src/content/legal.ts. Null href renders as plain text. */
+  policies: [
+    { label: "Privacy Policy", href: "/privacy/" as string | null },
+    { label: "Terms of Use", href: "/terms/" as string | null },
+  ],
 };

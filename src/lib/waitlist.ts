@@ -3,20 +3,26 @@
  *
  * Production: writes straight to Firestore (src/lib/firebase.ts). App Check
  * proves the request comes from this site, firestore.rules validate the data
- * and allow only one record per email. The honeypot is checked here: a filled
- * hidden field gets a fake success and nothing is written.
+ * and allow only one record per email. Two bot checks run here first: a filled
+ * hidden field (honeypot) or a form sent faster than a person can type gets a
+ * fake success and nothing is written.
  *
  * Development without Firebase config: falls back to a localStorage stub so
  * the UI states can still be reviewed. A production build without config
  * fails loudly instead of silently dropping signups.
  */
 
+import { legal } from "../content/legal";
+
 export type WaitlistPayload = {
   name: string;
   email: string;
-  phone: string;
+  /** The privacy/terms consent box. Must be true. */
+  consent: boolean;
   /** Honeypot value; always empty for real people. */
   website: string;
+  /** When the person first interacted with the form (ms since epoch). */
+  startedAt: number;
 };
 
 export type WaitlistResult = { status: "success" } | { status: "duplicate" };
@@ -41,29 +47,40 @@ const firebaseConfigured = Boolean(
     env.VITE_RECAPTCHA_ENTERPRISE_SITE_KEY,
 );
 
+/** Nobody types a name and an email and ticks a box in under this. */
+const MIN_FILL_MS = 2500;
+
+/** Same checks as firestore.rules, so a refused write means a duplicate. */
+export const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const NAME_FORBIDDEN = /(https?:|www\.|[<>{}@/\\])/i;
+
 export function normaliseEmail(email: string) {
   return email.trim().toLowerCase();
 }
 
-/**
- * Phone to E.164 ("+" then 8–15 digits). Spaces, dashes, dots and brackets
- * are dropped; a bare 10-digit number is taken as Indian (+91). Returns null
- * when the result is not a plausible number.
- */
-export function normalisePhone(phone: string): string | null {
-  const trimmed = phone.trim();
-  if (!/^\+?[\d\s().-]+$/.test(trimmed)) return null;
-  const digits = trimmed.replace(/\D/g, "");
-  let e164: string;
-  if (trimmed.startsWith("+")) e164 = `+${digits}`;
-  else if (digits.length === 10) e164 = `+91${digits}`;
-  else if (digits.length === 12 && digits.startsWith("91")) e164 = `+${digits}`;
-  else if (digits.length === 11 && digits.startsWith("0")) e164 = `+91${digits.slice(1)}`;
-  else return null;
-  return PHONE_E164.test(e164) ? e164 : null;
+export function normaliseName(name: string) {
+  return name.trim().replace(/\s+/g, " ");
 }
 
-const PHONE_E164 = /^\+[1-9]\d{7,14}$/;
+/** Returns an error message, or null when the name is acceptable. */
+export function nameProblem(name: string): string | null {
+  const clean = normaliseName(name);
+  if (!clean) return "Enter your name.";
+  if (clean.length < 2) return "Enter your full name.";
+  if (clean.length > 80) return "Keep your name under 80 characters.";
+  if (NAME_FORBIDDEN.test(clean)) return "Enter just your name, without links or symbols.";
+  return null;
+}
+
+/** Returns an error message, or null when the email is acceptable. */
+export function emailProblem(email: string): string | null {
+  const clean = normaliseEmail(email);
+  if (!clean) return "Enter your email address.";
+  if (clean.length > 254 || !EMAIL_PATTERN.test(clean)) {
+    return "That doesn't look like an email address.";
+  }
+  return null;
+}
 
 /** Load Firebase and start App Check before the first submit. */
 export function warmUpWaitlist() {
@@ -71,41 +88,46 @@ export function warmUpWaitlist() {
   void import("./firebase").then((module) => module.warmUpFirebase()).catch(() => {});
 }
 
+const pause = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
 export async function submitWaitlist(payload: WaitlistPayload): Promise<WaitlistResult> {
   const params = new URLSearchParams(window.location.search);
 
   // Deterministic dev hooks for reviewing the UI states.
   if (env.DEV && params.get("waitlist") === "error") {
-    await new Promise((resolve) => setTimeout(resolve, 650));
+    await pause(650);
     throw new WaitlistError("unavailable", "Simulated waitlist failure.");
   }
   if (env.DEV && params.get("waitlist") === "duplicate") {
-    await new Promise((resolve) => setTimeout(resolve, 650));
+    await pause(650);
     return { status: "duplicate" };
   }
 
-  // Honeypot: only bots fill the hidden field. Pretend it worked.
-  if (payload.website.trim()) {
-    await new Promise((resolve) => setTimeout(resolve, 600));
+  // Bots: only they fill the hidden field or submit instantly. Pretend it
+  // worked so they get no signal to adapt to.
+  if (payload.website.trim() || Date.now() - payload.startedAt < MIN_FILL_MS) {
+    await pause(600);
     return { status: "success" };
   }
 
-  if (!firebaseConfigured) {
-    if (env.DEV) return submitToLocalStub(payload);
-    throw new WaitlistError("unavailable", "Signups are not connected yet.");
+  const problem = nameProblem(payload.name) ?? emailProblem(payload.email);
+  if (problem) throw new WaitlistError("invalid", problem);
+  if (!payload.consent) {
+    throw new WaitlistError("invalid", "Please accept the Privacy Policy and Terms to join.");
   }
 
-  const phone = normalisePhone(payload.phone);
-  if (!phone) throw new WaitlistError("invalid", "That doesn't look like a phone number.");
+  const name = normaliseName(payload.name);
+  const email = normaliseEmail(payload.email);
+
+  if (!firebaseConfigured) {
+    if (env.DEV) return submitToLocalStub(name, email);
+    throw new WaitlistError("unavailable", "Signups are not connected yet.");
+  }
 
   const { addToWaitlist } = await import("./firebase");
 
   try {
-    const status = await addToWaitlist(
-      payload.name.trim().replace(/\s+/g, " "),
-      normaliseEmail(payload.email),
-      phone,
-    );
+    const status = await addToWaitlist(name, email, legal.version);
     return { status };
   } catch (error) {
     throw toWaitlistError(error);
@@ -115,10 +137,7 @@ export async function submitWaitlist(payload: WaitlistPayload): Promise<Waitlist
 function toWaitlistError(error: unknown): WaitlistError {
   const code = (error as { code?: string }).code ?? "";
 
-  // Firestore answers permission-denied both for a missing App Check token and
-  // for data the rules reject; the form validates first, so it is almost
-  // always the former.
-  if (code === "permission-denied" || code === "unauthenticated") {
+  if (code === "unverified" || code === "unauthenticated") {
     return new WaitlistError(
       "unverified",
       "We couldn't verify this browser. Refresh the page and try again.",
@@ -133,18 +152,15 @@ function toWaitlistError(error: unknown): WaitlistError {
 
 const STUB_KEY = "kaws-academy-waitlist";
 
-async function submitToLocalStub(payload: WaitlistPayload): Promise<WaitlistResult> {
-  await new Promise((resolve) => setTimeout(resolve, 900));
+async function submitToLocalStub(name: string, email: string): Promise<WaitlistResult> {
+  await pause(900);
 
-  const email = normaliseEmail(payload.email);
-  const phone = normalisePhone(payload.phone);
-  if (!phone) throw new WaitlistError("invalid", "That doesn't look like a phone number.");
   const raw = window.localStorage.getItem(STUB_KEY);
-  const entries: { name: string; email: string; phone: string }[] = raw ? JSON.parse(raw) : [];
+  const entries: { name: string; email: string }[] = raw ? JSON.parse(raw) : [];
 
   if (entries.some((entry) => entry.email === email)) return { status: "duplicate" };
 
-  entries.push({ name: payload.name.trim(), email, phone });
+  entries.push({ name, email });
   window.localStorage.setItem(STUB_KEY, JSON.stringify(entries));
   return { status: "success" };
 }

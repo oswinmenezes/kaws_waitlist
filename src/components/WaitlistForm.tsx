@@ -1,36 +1,45 @@
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, Check, Loader2, RotateCcw } from "lucide-react";
 import { useId, useRef, useState, type FormEvent } from "react";
-import { waitlist } from "../content/site";
-import { normalisePhone, submitWaitlist, warmUpWaitlist, WaitlistError } from "../lib/waitlist";
+import { site, waitlist } from "../content/site";
+import {
+  emailProblem,
+  nameProblem,
+  submitWaitlist,
+  warmUpWaitlist,
+  WaitlistError,
+} from "../lib/waitlist";
 
 type Status = "idle" | "loading" | "success" | "duplicate" | "error";
-
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+type Field = "name" | "email" | "consent" | null;
 
 export function WaitlistForm() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
-  const [phone, setPhone] = useState("");
+  const [consent, setConsent] = useState(false);
+  const [invalid, setInvalid] = useState<Field>(null);
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState<string | null>(null);
   const nameRef = useRef<HTMLInputElement>(null);
   const emailRef = useRef<HTMLInputElement>(null);
-  const phoneRef = useRef<HTMLInputElement>(null);
+  const consentRef = useRef<HTMLInputElement>(null);
   const honeypotRef = useRef<HTMLInputElement>(null);
   // Set synchronously on submit, so a double-click or Enter-mash cannot send a
   // second request before React has re-rendered the disabled button.
   const submittingRef = useRef(false);
   const warmedUp = useRef(false);
+  // When the person first touched the form; instant submits are bots.
+  const startedAt = useRef<number | null>(null);
   const focusOnMount = useRef(false);
   const reduce = useReducedMotion();
   const nameId = useId();
   const emailId = useId();
-  const phoneId = useId();
+  const consentId = useId();
   const errorId = useId();
   const honeypotId = useId();
 
   const warmUp = () => {
+    startedAt.current ??= Date.now();
     if (warmedUp.current) return;
     warmedUp.current = true;
     warmUpWaitlist();
@@ -50,63 +59,56 @@ export function WaitlistForm() {
     setError(null);
     setName("");
     setEmail("");
-    setPhone("");
+    setConsent(false);
+    setInvalid(null);
+    startedAt.current = null;
+  };
+
+  const fail = (field: Field, message: string) => {
+    setError(message);
+    setInvalid(field);
+    setStatus("error");
+    if (field === "name") nameRef.current?.focus();
+    if (field === "email") emailRef.current?.focus();
+    if (field === "consent") consentRef.current?.focus();
+  };
+
+  const clearError = () => {
+    if (status === "error") {
+      setError(null);
+      setInvalid(null);
+      setStatus("idle");
+    }
   };
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (submittingRef.current) return;
 
-    if (!name.trim()) {
-      setError("Enter your name.");
-      setStatus("error");
-      nameRef.current?.focus();
-      return;
-    }
-
-    if (!email.trim()) {
-      setError("Enter your email address.");
-      setStatus("error");
-      emailRef.current?.focus();
-      return;
-    }
-
-    if (!EMAIL_PATTERN.test(email.trim())) {
-      setError("That doesn't look like an email address.");
-      setStatus("error");
-      emailRef.current?.focus();
-      return;
-    }
-
-    if (!phone.trim()) {
-      setError("Enter your phone number.");
-      setStatus("error");
-      phoneRef.current?.focus();
-      return;
-    }
-
-    if (!normalisePhone(phone)) {
-      setError("Enter a valid phone number, with the country code if outside India.");
-      setStatus("error");
-      phoneRef.current?.focus();
-      return;
-    }
+    const nameError = nameProblem(name);
+    if (nameError) return fail("name", nameError);
+    const emailError = emailProblem(email);
+    if (emailError) return fail("email", emailError);
+    if (!consent) return fail("consent", "Please accept the Privacy Policy and Terms of Use to join.");
 
     submittingRef.current = true;
     setStatus("loading");
     setError(null);
+    setInvalid(null);
 
     try {
       const result = await submitWaitlist({
         name,
         email,
-        phone,
+        consent,
         website: honeypotRef.current?.value ?? "",
+        startedAt: startedAt.current ?? Date.now(),
       });
       setStatus(result.status);
     } catch (caught) {
       setStatus("error");
       setError(caught instanceof WaitlistError ? caught.message : waitlist.error.body);
+      setInvalid(null);
     } finally {
       submittingRef.current = false;
     }
@@ -192,14 +194,13 @@ export function WaitlistForm() {
                 value={name}
                 onChange={(event) => {
                   setName(event.target.value);
-                  if (status === "error") {
-                    setError(null);
-                    setStatus("idle");
-                  }
+                  clearError();
                 }}
                 placeholder={waitlist.form.namePlaceholder}
                 readOnly={busy}
-                aria-invalid={status === "error" && !name.trim()}
+                maxLength={80}
+                aria-invalid={invalid === "name"}
+                aria-describedby={invalid === "name" ? errorId : undefined}
                 className="field mt-2"
               />
             </div>
@@ -222,53 +223,50 @@ export function WaitlistForm() {
                 value={email}
                 onChange={(event) => {
                   setEmail(event.target.value);
-                  if (status === "error") {
-                    setError(null);
-                    setStatus("idle");
-                  }
+                  clearError();
                 }}
                 placeholder={waitlist.form.emailPlaceholder}
                 readOnly={busy}
-                aria-invalid={status === "error" && (!email.trim() || !EMAIL_PATTERN.test(email.trim()))}
-                aria-describedby={error ? errorId : undefined}
+                maxLength={254}
+                aria-invalid={invalid === "email"}
+                aria-describedby={invalid === "email" ? errorId : undefined}
                 className="field mt-2"
               />
             </div>
 
-            <div>
-              <label
-                htmlFor={phoneId}
-                className="micro-sm text-ink-soft"
-              >
-                {waitlist.form.phoneLabel}
-              </label>
+            <div className="consent">
               <input
-                ref={phoneRef}
-                id={phoneId}
-                name="phone"
-                type="tel"
-                autoComplete="tel"
-                inputMode="tel"
-                maxLength={20}
+                ref={consentRef}
+                id={consentId}
+                name="consent"
+                type="checkbox"
                 required
-                value={phone}
+                checked={consent}
                 onChange={(event) => {
-                  setPhone(event.target.value);
-                  if (status === "error") {
-                    setError(null);
-                    setStatus("idle");
-                  }
+                  setConsent(event.target.checked);
+                  clearError();
                 }}
-                placeholder={waitlist.form.phonePlaceholder}
-                readOnly={busy}
-                aria-invalid={status === "error" && !normalisePhone(phone)}
-                aria-describedby={error ? errorId : undefined}
-                className="field mt-2"
+                disabled={busy}
+                aria-invalid={invalid === "consent"}
+                aria-describedby={invalid === "consent" ? errorId : undefined}
+                className="consent-box"
               />
+              <label htmlFor={consentId} className="text-[0.8125rem] leading-relaxed text-ink-soft">
+                I am 18 or older and I agree to the{" "}
+                <a href="/privacy/" target="_blank" rel="noopener" className="consent-link">
+                  Privacy Policy
+                </a>{" "}
+                and{" "}
+                <a href="/terms/" target="_blank" rel="noopener" className="consent-link">
+                  Terms of Use
+                </a>
+                . I consent to {site.name} using my name and email to contact me about the
+                waitlist. I can withdraw consent at any time.
+              </label>
             </div>
 
             {/* Honeypot: off-screen and skipped by keyboard and screen readers,
-                so only bots fill it. The server stores nothing when it is set. */}
+                so only bots fill it. Nothing is stored when it is set. */}
             <div className="hp-field" aria-hidden="true">
               <label htmlFor={honeypotId}>Website</label>
               <input

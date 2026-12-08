@@ -7,14 +7,18 @@
  */
 
 import { initializeApp, type FirebaseApp } from "firebase/app";
-import { initializeAppCheck, ReCaptchaEnterpriseProvider } from "firebase/app-check";
+import {
+  getToken,
+  initializeAppCheck,
+  ReCaptchaEnterpriseProvider,
+  type AppCheck,
+} from "firebase/app-check";
 import {
   connectFirestoreEmulator,
   doc,
-  getDoc,
   getFirestore,
-  runTransaction,
   serverTimestamp,
+  setDoc,
   type Firestore,
 } from "firebase/firestore";
 
@@ -28,6 +32,7 @@ export const firebaseConfigured = Boolean(
 );
 
 let app: FirebaseApp | null = null;
+let appCheck: AppCheck | null = null;
 let db: Firestore | null = null;
 
 function getApp(): FirebaseApp {
@@ -49,7 +54,7 @@ function getApp(): FirebaseApp {
       env.VITE_APPCHECK_DEBUG_TOKEN === "true" ? true : env.VITE_APPCHECK_DEBUG_TOKEN;
   }
 
-  initializeAppCheck(app, {
+  appCheck = initializeAppCheck(app, {
     provider: new ReCaptchaEnterpriseProvider(env.VITE_RECAPTCHA_ENTERPRISE_SITE_KEY!),
     isTokenAutoRefreshEnabled: true,
   });
@@ -76,36 +81,45 @@ async function sha256Hex(value: string) {
   return Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, "0")).join("");
 }
 
+/** Thrown when App Check could not verify this browser. */
+export class UnverifiedError extends Error {
+  readonly code = "unverified";
+}
+
 /**
- * Writes one signup. Both docs are keyed by the SHA-256 of the email, and the
- * rules make them create-only, so a second signup for the same email (even a
- * concurrent one) is reported as a duplicate and never stored.
+ * Writes one signup with a single create and no reads.
+ *
+ * The doc id is the SHA-256 of the email and the rules allow create only, so
+ * writing an email that is already registered is refused. App Check is checked
+ * first: once this browser holds a valid token and the data passes the same
+ * checks the rules make, a refusal can only mean the email already exists.
  */
 export async function addToWaitlist(
   name: string,
   email: string,
-  phone: string,
+  policyVersion: string,
 ): Promise<"success" | "duplicate"> {
   const firestore = getDb();
-  const key = await sha256Hex(email);
-  const signupRef = doc(firestore, "waitlist", key);
-  const markerRef = doc(firestore, "waitlistKeys", key);
 
   try {
-    return await runTransaction(firestore, async (tx) => {
-      const marker = await tx.get(markerRef);
-      if (marker.exists()) return "duplicate" as const;
-      tx.set(signupRef, { name, email, phone, createdAt: serverTimestamp() });
-      tx.set(markerRef, { createdAt: serverTimestamp() });
-      return "success" as const;
+    await getToken(appCheck!, false);
+  } catch {
+    throw new UnverifiedError("App Check could not verify this browser.");
+  }
+
+  const key = await sha256Hex(email);
+  try {
+    await setDoc(doc(firestore, "waitlist", key), {
+      name,
+      email,
+      consent: true,
+      policyVersion,
+      status: "pending",
+      createdAt: serverTimestamp(),
     });
+    return "success";
   } catch (error) {
-    // Two signups for one email at the same instant: the loser's write is
-    // refused by the rules. If the record now exists, it was a duplicate.
-    if ((error as { code?: string }).code === "permission-denied") {
-      const marker = await getDoc(markerRef).catch(() => null);
-      if (marker?.exists()) return "duplicate";
-    }
+    if ((error as { code?: string }).code === "permission-denied") return "duplicate";
     throw error;
   }
 }

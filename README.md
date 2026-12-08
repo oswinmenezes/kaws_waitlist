@@ -34,7 +34,7 @@ Everything a non-developer is likely to rewrite is centralised:
 | File | Owns |
 | --- | --- |
 | `src/content/site.ts` | Nav, hero, academy intro, syllabus, “why”, waitlist copy, footer columns, socials |
-| `src/content/founders.ts` | Founder and co-founder records, roles, bios, tags |
+| `src/content/founders.ts` | Leadership team: names, roles, bios, photos |
 
 `src/components/` holds the presentation. Copy should be changed in the content
 files, not in components.
@@ -45,8 +45,9 @@ These are deliberate blanks. Nothing has been invented to fill them.
 
 1. **Founder profiles** — `src/content/founders.ts`
    - Siddarth Shenoy’s record is confirmed.
-   - Both co-founders have `name: null` and a “Profile forthcoming” note. Add
-     their real names, bios, and portraits only when supplied.
+   - Leadership is Siddarth Shenoy (Founder & CEO) and Saranya E (AML
+     Specialist & Mentor). Saranya has no photo yet, so her plate shows a blank
+     frame. Add `photo` to her record in `founders.ts` when a real one exists.
    - Do not add generated portraits or invented credentials.
 
 2. **Logo** — done. The supplied lockup is `public/logo/logo.png`. The
@@ -60,8 +61,12 @@ These are deliberate blanks. Nothing has been invented to fill them.
    non-interactive “Soon” labels rather than broken links. Set a URL to turn one
    into a real external link.
 
-4. **Contact** — no email or address is published because none was supplied.
-   Add a contact block in `Footer.tsx` only when the address is confirmed.
+4. **Contact and legal**: email and phone are in `site.contact`. The Privacy
+   Policy (`/privacy/`) and Terms of Use (`/terms/`) live in
+   `src/content/legal.ts`. Fill in its `null` fields (legal name, registered
+   address, Grievance Officer, court city); until then they show a highlighted
+   "to be confirmed" tag. Have a lawyer review the text before launch. When the
+   policy changes materially, bump `legal.version`.
 
 5. **Claims** — the reported “20,000+ learners / 10,000+ FCC careers” figures
    are not published. Keep unverified numbers, testimonials, prices, cohort
@@ -70,23 +75,26 @@ These are deliberate blanks. Nothing has been invented to fill them.
 ## Waitlist form
 
 The form writes straight to Cloud Firestore from the browser (no Cloud
-Functions, so the free Spark plan works). It collects name, email and phone
-number. Protection is the honeypot, App Check and `firestore.rules`; there is
-no rate limiting.
+Functions, so the free Spark plan works). It collects only a name and an email,
+plus a required consent tick (DPDP Act). Protection is the bot checks, App
+Check and `firestore.rules`.
 
 | Protection | Where | Behaviour |
 | --- | --- | --- |
-| Single submit | `WaitlistForm.tsx` | A ref blocks re-entry the instant a submit starts; the button disables and reads “Adding you…”, fields lock until the request settles. |
+| Single submit | `WaitlistForm.tsx` | A ref blocks re-entry the instant a submit starts; the button disables and reads "Adding you…". |
 | Honeypot | form + `src/lib/waitlist.ts` | Off-screen `website` field. If filled, the form shows success and writes nothing. |
-| App Check | `src/lib/firebase.ts` + console | reCAPTCHA Enterprise token on every Firestore request; enforcement rejects requests that don't come from the site. |
-| No duplicates | `firestore.rules` | Doc id must equal SHA-256 of the lower-cased email (checked in the rules) and docs are create-only, so one email can only ever have one record. Repeats get the “already on the register” state. |
-| Data validation | `firestore.rules` | Only `name`, `email`, `phone`, `createdAt`, all required; name 1–100 chars, email normalised and well-formed, phone in E.164 (`+` and 8–15 digits), timestamp set by the server. |
-| Phone format | `src/lib/waitlist.ts` | Spaces, dashes, dots and brackets are stripped. A bare 10-digit number (or `0` + 10 digits) is stored as `+91…`; other countries need the `+` code. |
+| Fill time | `src/lib/waitlist.ts` | A submit under 2.5 s after first touching the form is treated as a bot: fake success, nothing written. |
+| App Check | `src/lib/firebase.ts` + console | reCAPTCHA Enterprise token on every Firestore request; enforcement rejects requests that don't come from the site. This is what stops scripts that skip the page and call Firestore directly. |
+| No duplicates | `firestore.rules` | Doc id must equal SHA-256 of the lower-cased email (checked in the rules) and docs are create-only, so one email can only ever have one record, even under concurrent submits. Repeats get the "already on the register" state. |
+| Data validation | `firestore.rules` | Only `name`, `email`, `consent`, `policyVersion`, `status` (must be `"pending"`), `createdAt`, all required. Name 2–80 chars with no links or `<>{}@/\\`, email normalised and well-formed, `consent == true`, server timestamp. |
+| Consent | form + rules | Required checkbox (18+, Privacy Policy, Terms). The doc stores `consent: true` and the `policyVersion` agreed to, as proof of consent. |
 
-Each signup writes two docs in one transaction: `waitlist/{hash}` (name, email, phone,
-never readable from a browser) and `waitlistKeys/{hash}` (just a timestamp,
-readable one at a time so the form can detect a duplicate). Read signups in the
-Firebase console.
+**No reads from the browser.** Nothing in the `waitlist` collection can be
+read, listed, updated or deleted from the site, and the rules make no
+`get()`/`exists()` lookups. A signup costs **one write and zero reads**. The
+form first confirms App Check has a valid token; after that, a refused create
+can only mean the email is already registered. Read signups in the Firebase
+console or with the Admin SDK.
 
 ### Set up Firebase
 
@@ -115,6 +123,8 @@ Firebase console.
 - Rules tests (Firestore emulator, needs Java): `npm run test:rules`.
 - Force UI states in development with `?waitlist=error` or
   `?waitlist=duplicate`.
+- If port 8080 is taken, run the emulator from a copy of `firebase.json` with
+  another port (`firebase emulators:exec --config <copy> ...`).
 
 ## Accessibility and motion
 
@@ -140,7 +150,7 @@ Firebase console.
 
 ## Deployment
 
-Deploy the contents of `dist/` to any static host. It is a single page with no
-client-side router, so no SPA rewrite is required for navigation. `public/`
+Deploy the contents of `dist/` to any static host. It has three pages (`/`, `/privacy/`, `/terms/`) and no
+client-side router, so no SPA rewrite is required. `public/`
 already contains `robots.txt`, the favicon, and the self-hosted fonts. A built
 `dist/` is included, so the folder can be deployed without rebuilding.

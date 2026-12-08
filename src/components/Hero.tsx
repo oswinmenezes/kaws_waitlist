@@ -1,6 +1,6 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
-import { hero, nav } from "../content/site";
+import { hero } from "../content/site";
 import { Guilloche } from "./Guilloche";
 import { HeroBook } from "./HeroBook";
 import { Ticker } from "./Ticker";
@@ -11,7 +11,7 @@ export function Hero() {
   const reduce = useReducedMotion();
 
   return (
-    <section id="top" className="hero on-ink">
+    <section id="top" className="hero">
       <div className="hero-split">
         <div className="hero-main">
           <div className="hero-main-inner">
@@ -54,21 +54,35 @@ export function Hero() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.85, delay: 0.5, ease: EASE }}
             >
-              <a href={nav.cta.href} className="btn btn--yellow">
-                {nav.cta.label}
+              <a href={hero.actions.primary.href} className="btn btn--yellow">
+                {hero.actions.primary.label}
                 <ArrowUpRight
                   size={17}
                   className="btn-arrow"
                   aria-hidden="true"
                 />
               </a>
-              <a href="#academy" className="hero-explore">
+              <a href={hero.actions.secondary.href} className="hero-explore">
                 <span className="hero-explore-icon">
                   <ArrowDown size={15} aria-hidden="true" />
                 </span>
-                <span>Explore the academy</span>
+                <span>{hero.actions.secondary.label}</span>
               </a>
             </motion.div>
+
+            <motion.dl
+              className="hero-stats"
+              initial={reduce ? false : { opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.85, delay: 0.64, ease: EASE }}
+            >
+              {hero.highlights.map((item) => (
+                <div className="hero-stat" key={item.label}>
+                  <dt>{item.label}</dt>
+                  <dd>{item.value}</dd>
+                </div>
+              ))}
+            </motion.dl>
           </div>
         </div>
 
