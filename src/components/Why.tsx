@@ -48,18 +48,18 @@ export function Why() {
         <div className="mt-16 grid gap-5 md:grid-cols-3 lg:mt-20">
           {why.pillars.map((pillar, index) => (
             <Reveal key={pillar.title} delay={index * 0.12} variant="fall">
-                <article className="group relative h-full border border-paper/15 bg-paper/[0.03] p-7 backdrop-blur-[1px] transition-[border-color,box-shadow] duration-300 hover:border-gold hover:shadow-[inset_0_0_0_1px_var(--color-gold)] md:p-8">
-                  <span
-                    className="mb-8 block h-px w-10 bg-gold transition-all duration-300 group-hover:w-16 group-hover:bg-yellow"
-                    aria-hidden="true"
-                  />
-                  <h3 className="display max-w-[15ch] text-[1.7rem] leading-[1.02] md:text-[1.95rem]">
-                    {pillar.title}
-                  </h3>
-                  <p className="mt-5 max-w-[42ch] text-sm leading-relaxed text-paper/70">
-                    {pillar.body}
-                  </p>
-                </article>
+              <article className="group relative h-full border border-paper/15 bg-paper/[0.03] p-7 backdrop-blur-[1px] transition-[border-color,box-shadow] duration-300 hover:border-gold hover:shadow-[inset_0_0_0_1px_var(--color-gold)] md:p-8">
+                <span
+                  className="mb-8 block h-px w-10 bg-gold transition-all duration-300 group-hover:w-16 group-hover:bg-yellow"
+                  aria-hidden="true"
+                />
+                <h3 className="display max-w-[15ch] text-[1.7rem] leading-[1.02] md:text-[1.95rem]">
+                  {pillar.title}
+                </h3>
+                <p className="mt-5 max-w-[42ch] text-sm leading-relaxed text-paper/70">
+                  {pillar.body}
+                </p>
+              </article>
             </Reveal>
           ))}
         </div>
@@ -76,8 +76,7 @@ export function Why() {
               viewport={{ once: true }}
               transition={{ duration: 0.7, delay: 0.2 }}
             >
-              <span className="h-2.5 w-2.5 bg-yellow" aria-hidden="true" />
-              <span className="h-px w-16 bg-gold/60" aria-hidden="true" />
+
             </motion.div>
           </div>
         </Reveal>
