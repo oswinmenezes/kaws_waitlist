@@ -7,6 +7,8 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
+    "test:spam": "node tests/waitlist-spam.test.mjs",
+    "test:security": "npm run test:spam && firebase emulators:exec --only firestore --project demo-kaws \"node tests/firestore.rules.test.mjs && node functions/emulator.test.mjs\"",
     "test:rules": "firebase emulators:exec --only firestore --project demo-kaws \"node tests/firestore.rules.test.mjs\""
   },
   "dependencies": {

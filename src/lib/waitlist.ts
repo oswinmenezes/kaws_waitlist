@@ -1,11 +1,9 @@
 /**
  * Waitlist submission.
  *
- * Production: writes straight to Firestore (src/lib/firebase.ts). App Check
- * proves the request comes from this site, firestore.rules validate the data
- * and allow only one record per email. Two bot checks run here first: a filled
- * hidden field (honeypot) or a form sent faster than a person can type gets a
- * fake success and nothing is written.
+ * The callable enforces App Check, validation, rate limits and email uniqueness.
+ * A filled hidden field (honeypot) gets a fake success. Quick submissions, including
+ * autofill, can retry without losing their details.
  *
  * Development without Firebase config: falls back to a localStorage stub so
  * the UI states can still be reviewed. A production build without config
@@ -13,6 +11,7 @@
  */
 
 import { legal } from "../content/legal";
+import { debugToken, firebaseConfigured, useLocalStub } from "./firebaseConfig";
 
 export type WaitlistPayload = {
   name: string;
@@ -27,7 +26,7 @@ export type WaitlistPayload = {
 
 export type WaitlistResult = { status: "success" } | { status: "duplicate" };
 
-export type WaitlistErrorKind = "invalid" | "unverified" | "unavailable";
+export type WaitlistErrorKind = "invalid" | "unverified" | "limited" | "unavailable";
 
 export class WaitlistError extends Error {
   constructor(
@@ -39,18 +38,9 @@ export class WaitlistError extends Error {
   }
 }
 
-const env = import.meta.env;
-const firebaseConfigured = Boolean(
-  env.VITE_FIREBASE_API_KEY &&
-    env.VITE_FIREBASE_PROJECT_ID &&
-    env.VITE_FIREBASE_APP_ID &&
-    env.VITE_RECAPTCHA_ENTERPRISE_SITE_KEY,
-);
-
-/** Nobody types a name and an email and ticks a box in under this. */
 const MIN_FILL_MS = 2500;
 
-/** Same checks as firestore.rules, so a refused write means a duplicate. */
+/** Mirror the email and name checks in functions/signup.mjs. */
 export const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const NAME_FORBIDDEN = /(https?:|www\.|[<>{}@/\\])/i;
 
@@ -94,20 +84,21 @@ export async function submitWaitlist(payload: WaitlistPayload): Promise<Waitlist
   const params = new URLSearchParams(window.location.search);
 
   // Deterministic dev hooks for reviewing the UI states.
-  if (env.DEV && params.get("waitlist") === "error") {
+  if (import.meta.env.DEV && params.get("waitlist") === "error") {
     await pause(650);
     throw new WaitlistError("unavailable", "Simulated waitlist failure.");
   }
-  if (env.DEV && params.get("waitlist") === "duplicate") {
+  if (import.meta.env.DEV && params.get("waitlist") === "duplicate") {
     await pause(650);
     return { status: "duplicate" };
   }
 
-  // Bots: only they fill the hidden field or submit instantly. Pretend it
-  // worked so they get no signal to adapt to.
-  if (payload.website.trim() || Date.now() - payload.startedAt < MIN_FILL_MS) {
+  if (payload.website.trim()) {
     await pause(600);
     return { status: "success" };
+  }
+  if (Date.now() - payload.startedAt < MIN_FILL_MS) {
+    throw new WaitlistError("invalid", "Please wait a few seconds and submit again.");
   }
 
   const problem = nameProblem(payload.name) ?? emailProblem(payload.email);
@@ -120,7 +111,10 @@ export async function submitWaitlist(payload: WaitlistPayload): Promise<Waitlist
   const email = normaliseEmail(payload.email);
 
   if (!firebaseConfigured) {
-    if (env.DEV) return submitToLocalStub(name, email);
+    if (useLocalStub) return submitToLocalStub(name, email);
+    if (import.meta.env.DEV) {
+      throw new WaitlistError("unavailable", "Incomplete Firebase or App Check settings. Check .env and restart Vite.");
+    }
     throw new WaitlistError("unavailable", "Signups are not connected yet.");
   }
 
@@ -137,7 +131,25 @@ export async function submitWaitlist(payload: WaitlistPayload): Promise<Waitlist
 function toWaitlistError(error: unknown): WaitlistError {
   const code = (error as { code?: string }).code ?? "";
 
-  if (code === "unverified" || code === "unauthenticated") {
+  if (code === "functions/resource-exhausted") {
+    const seconds = (error as { details?: { retryAfter?: number } }).details?.retryAfter;
+    return new WaitlistError(
+      "limited",
+      seconds && Number.isInteger(seconds) && seconds > 0
+        ? `Too many attempts. Try again in ${seconds} ${seconds === 1 ? "second" : "seconds"}.`
+        : "Too many attempts. Please try again later.",
+    );
+  }
+  if (code === "functions/invalid-argument") {
+    return new WaitlistError("invalid", "Refresh the page and check your details before trying again.");
+  }
+  if (code === "functions/permission-denied") {
+    return new WaitlistError("unverified", "This app could not be verified. Please contact the academy.");
+  }
+  if (code === "unverified" || code === "functions/unauthenticated") {
+    if (debugToken) {
+      return new WaitlistError("unverified", "App Check failed. Check the browser console and register this browser’s debug token in Firebase App Check.");
+    }
     return new WaitlistError(
       "unverified",
       "We couldn't verify this browser. Refresh the page and try again.",

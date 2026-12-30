@@ -1,4 +1,9 @@
 {
+  "functions": {
+    "source": "functions",
+    "codebase": "waitlist",
+    "ignore": ["node_modules", ".git", "*.local", "*.test.mjs", "README.md"]
+  },
   "firestore": {
     "rules": "firestore.rules"
   },
@@ -23,6 +28,7 @@
     ]
   },
   "emulators": {
+    "functions": { "port": 5001 },
     "firestore": { "port": 8080 },
     "ui": { "enabled": true }
   }

@@ -182,19 +182,7 @@ export const learning = {
         "Structured programs designed to help learners build strong technical and practical skills.",
       topics: ["KYC", "AML", "CDD and EDD", "Sanctions", "Transaction monitoring"],
     },
-    {
-      id: "simulation-lab",
-      number: "02",
-      title: "Simulation Lab",
-      description:
-        "Hands-on learning environment where users can practice real-world scenarios and workflows.",
-      topics: [
-        "Case studies",
-        "Alert investigations",
-        "SAR drafting",
-        "UBO mapping",
-      ],
-    },
+
     {
       id: "career",
       number: "03",
@@ -319,16 +307,15 @@ export const footer = {
     {
       title: "Admissions",
       links: [
-        { label: "Join the waitlist", href: "#waitlist" },
+
         { label: "Founding cohort 2026", href: "#waitlist" },
       ],
     },
   ],
   /** PLACEHOLDER: add real URLs when the accounts exist. Null renders as text. */
   socials: [
-    { label: "LinkedIn", url: null as string | null },
-    { label: "Instagram", url: null as string | null },
-    { label: "YouTube", url: null as string | null },
+    { label: "LinkedIn", url: "https://www.linkedin.com/company/kaws-kyc-aml-learning-consulting/posts/" },
+
   ],
   legal: "© 2026 KAWS® Academy. All rights reserved.",
   /** Content lives in src/content/legal.ts. Null href renders as plain text. */

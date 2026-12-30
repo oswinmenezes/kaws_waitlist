@@ -9,3 +9,5 @@ firebase-debug.log
 firestore-debug.log
 .playwright-mcp/
 .claude/
+functions/.env.*
+functions/.secret*

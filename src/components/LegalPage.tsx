@@ -1,9 +1,9 @@
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { Fragment } from "react";
 import { legal, placeholders, type LegalBlock, type LegalDocument } from "../content/legal";
-import { nav, site } from "../content/site";
+import { site } from "../content/site";
 import { Footer } from "./Footer";
-import { Logo } from "./Logo";
+import { SiteHeader } from "./SiteHeader";
 
 /** Renders text, turning `{tbc:key}` into its value or a visible placeholder. */
 function Text({ value }: { value: string }) {
@@ -60,17 +60,7 @@ export function LegalPage({ document: doc }: { document: LegalDocument }) {
         Skip to content
       </a>
 
-      <header id="top" className="legal-header">
-        <div className="shell flex h-[var(--header-h)] items-center justify-between gap-4">
-          <a href="/" aria-label={`${site.name} home`} className="inline-flex">
-            <Logo />
-          </a>
-          <a href={`/${nav.cta.href}`} className="btn btn--yellow !hidden sm:!inline-flex">
-            {nav.cta.label}
-            <ArrowUpRight size={16} className="btn-arrow" aria-hidden="true" />
-          </a>
-        </div>
-      </header>
+      <SiteHeader linkBase="/" />
 
       <main id="main" tabIndex={-1} className="legal">
         <div className="shell section-pad">

@@ -74,57 +74,34 @@ These are deliberate blanks. Nothing has been invented to fill them.
 
 ## Waitlist form
 
-The form writes straight to Cloud Firestore from the browser (no Cloud
-Functions, so the free Spark plan works). It collects only a name and an email,
-plus a required consent tick (DPDP Act). Protection is the bot checks, App
-Check and `firestore.rules`.
+The form submits to the Firebase callable `joinWaitlist`. Deploy the backend
+before publishing the updated website. Follow the [setup and testing guide](functions/README.md).
+Cloud Functions deployment requires the Blaze plan.
 
-| Protection | Where | Behaviour |
-| --- | --- | --- |
-| Single submit | `WaitlistForm.tsx` | A ref blocks re-entry the instant a submit starts; the button disables and reads "Adding you…". |
-| Honeypot | form + `src/lib/waitlist.ts` | Off-screen `website` field. If filled, the form shows success and writes nothing. |
-| Fill time | `src/lib/waitlist.ts` | A submit under 2.5 s after first touching the form is treated as a bot: fake success, nothing written. |
-| App Check | `src/lib/firebase.ts` + console | reCAPTCHA Enterprise token on every Firestore request; enforcement rejects requests that don't come from the site. This is what stops scripts that skip the page and call Firestore directly. |
-| No duplicates | `firestore.rules` | Doc id must equal SHA-256 of the lower-cased email (checked in the rules) and docs are create-only, so one email can only ever have one record, even under concurrent submits. Repeats get the "already on the register" state. |
-| Data validation | `firestore.rules` | Only `name`, `email`, `consent`, `policyVersion`, `status` (must be `"pending"`), `createdAt`, all required. Name 2–80 chars with no links or `<>{}@/\\`, email normalised and well-formed, `consent == true`, server timestamp. |
-| Consent | form + rules | Required checkbox (18+, Privacy Policy, Terms). The doc stores `consent: true` and the `policyVersion` agreed to, as proof of consent. |
-
-**No reads from the browser.** Nothing in the `waitlist` collection can be
-read, listed, updated or deleted from the site, and the rules make no
-`get()`/`exists()` lookups. A signup costs **one write and zero reads**. The
-form first confirms App Check has a valid token; after that, a refused create
-can only mean the email is already registered. Read signups in the Firebase
-console or with the Admin SDK.
-
-### Set up Firebase
-
-1. Create a Firebase project and a Firestore database. Register a web app.
-2. App Check → register the web app with **reCAPTCHA Enterprise** and add your
-   site's domain to the key.
-3. Copy `.env.example` to `.env.local` and fill in the web app config and the
-   reCAPTCHA Enterprise site key.
-4. Deploy the rules:
-   ```bash
-   npx firebase login
-   npx firebase use <project-id>
-   npx firebase deploy --only firestore:rules
-   ```
-5. App Check → APIs → **Cloud Firestore → Enforce** (after checking the
-   metrics show your site's requests as verified).
+- Firebase App Check verifies requests. The callable validates the data and stores
+  at most one pending record per normalized email, using the existing document IDs.
+- The server allows five attempts per rolling minute and twenty per rolling hour
+  per source IP. Repeated and invalid attempts count. Duplicate email submissions
+  receive the same success response as new registrations.
+- The form filters a filled honeypot, shows a retry message for submissions under
+  2.5 seconds, and prevents double clicks. The server enforces its own limits.
+- Firestore rules deny direct signup creation and client access to rate counters.
+  The backend transaction incurs reads and writes. Configure the cleanup policy
+  in the setup guide. Keep the policy version in `functions/signup.mjs` in sync
+  with `src/content/legal.ts` and the test fixtures when the policy changes.
 
 ### Local development
 
-- Without Firebase config, `npm run dev` uses a `localStorage` stand-in so the
-  UI can be reviewed. A production build without config shows an error rather
-  than dropping signups silently.
-- With config, set `VITE_APPCHECK_DEBUG_TOKEN=true`, copy the debug token the
-  browser console prints into App Check → Manage debug tokens, and paste it into
-  `.env.local`. Set `VITE_USE_FIRESTORE_EMULATOR=true` to use the local emulator.
-- Rules tests (Firestore emulator, needs Java): `npm run test:rules`.
-- Force UI states in development with `?waitlist=error` or
-  `?waitlist=duplicate`.
-- If port 8080 is taken, run the emulator from a copy of `firebase.json` with
-  another port (`firebase emulators:exec --config <copy> ...`).
+- Without Firebase configuration, development mode uses a localStorage preview.
+  Partial configuration reports an error. Production requires the Enterprise key.
+- For localhost with a configured staging project, set `VITE_APPCHECK_DEBUG_TOKEN=true`.
+  Restart Vite, focus the form and register the browser console token under
+  Firebase App Check → Manage debug tokens. Keep it private.
+- Requests go to the deployed function unless `VITE_USE_FIRESTORE_EMULATOR=true`
+  in development. With that setting, start both Functions and Firestore emulators.
+- Run `npm run test:spam` for offline checks and `npm run test:security` for
+  the full local suite after installing the Functions dependencies.
+- Simulate UI states in development with `?waitlist=error` or `?waitlist=duplicate`.
 
 ## Accessibility and motion
 
@@ -150,7 +127,6 @@ console or with the Admin SDK.
 
 ## Deployment
 
-Deploy the contents of `dist/` to any static host. It has three pages (`/`, `/privacy/`, `/terms/`) and no
-client-side router, so no SPA rewrite is required. `public/`
-already contains `robots.txt`, the favicon, and the self-hosted fonts. A built
-`dist/` is included, so the folder can be deployed without rebuilding.
+Follow the [release sequence](functions/README.md) for the function, website
+and rules. Build the static pages with the target Firebase project's settings.
+The routes are `/`, `/privacy/` and `/terms/`.

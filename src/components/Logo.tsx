@@ -48,7 +48,12 @@ export function Logo({
   if (!href) return content;
 
   return (
-    <a href={href} aria-label={site.name} title="Back to top" className="inline-flex">
+    <a
+      href={href}
+      aria-label={href === "/" ? `${site.name} home` : site.name}
+      title={href === "#top" ? "Back to top" : undefined}
+      className="inline-flex"
+    >
       {content}
     </a>
   );

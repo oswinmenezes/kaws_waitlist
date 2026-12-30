@@ -17,8 +17,8 @@ import { site } from "./site";
 
 export const legal = {
   /** Date of the current text. Stored with each signup as `policyVersion`. */
-  version: "2026-12-08",
-  updated: "8 December 2026",
+  version: "2026-12-26",
+  updated: "26 December 2026",
   entity: {
     brand: site.name,
     /** PLACEHOLDER: registered legal name (company / LLP / proprietor). */
@@ -78,7 +78,8 @@ export const privacyPolicy: LegalDocument = {
             "A record that you gave consent, the version of this policy you agreed to, and the time you signed up.",
           ],
         },
-        "To keep automated spam out, the form uses Google reCAPTCHA Enterprise through Firebase App Check. It looks at technical signals from your browser and device (such as browser type, IP address and how the page is used) to tell people from bots. Google processes this under its own terms; we do not receive or store it.",
+        "To keep automated spam out, the form uses Google reCAPTCHA Enterprise through Firebase App Check. It looks at technical signals from your browser and device (such as browser type, IP address and how the page is used) to tell people from bots. Google processes these signals under its own terms.",
+        "To limit repeated signups, our server uses your IP address to generate a protected identifier. We store this identifier and attempt times separately from your signup. The counter covers the last hour and is marked for deletion after an hour of inactivity.",
         "We do not collect phone numbers, payment details, government IDs, or any sensitive personal data on this website. We do not use advertising or analytics cookies, and we do not track you across other websites.",
       ],
     },
@@ -119,7 +120,7 @@ export const privacyPolicy: LegalDocument = {
         "We share your data only with service providers (Data Processors) who help us run the waitlist, under contracts that require them to protect it and use it only on our instructions:",
         {
           list: [
-            "Google LLC (Firebase / Cloud Firestore): stores the waitlist.",
+            "Google LLC (Firebase, Cloud Functions and Cloud Firestore) processes signups and stores the waitlist and rate limits.",
             "Google LLC (reCAPTCHA Enterprise, Firebase App Check): spam and abuse protection.",
             "Our website hosting provider: serves this website and may keep standard server logs.",
             "Our email service provider: sends you waitlist updates, when we do.",
@@ -137,8 +138,8 @@ export const privacyPolicy: LegalDocument = {
         {
           list: [
             "Encryption in transit (HTTPS/TLS) and at rest (provided by Google Cloud).",
-            "Database rules that let the website add a signup but never read, change or delete one. No one can see the waitlist from the website or the hosting server.",
-            "App Check, which refuses database requests that do not come from our real website.",
+            "Database rules that block public access to waitlist entries. Our server checks each signup before saving it.",
+            "Firebase App Check to verify signup requests and rate limits to reduce spam.",
             "Access to the waitlist limited to authorised academy staff, through accounts protected by two-step verification.",
           ],
         },

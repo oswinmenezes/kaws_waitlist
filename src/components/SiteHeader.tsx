@@ -4,7 +4,7 @@ import { nav } from "../content/site";
 import { Logo } from "./Logo";
 
 /** Logo and name on the left, the waitlist button on the right. */
-export function SiteHeader() {
+export function SiteHeader({ linkBase = "" }: { linkBase?: string }) {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -19,8 +19,8 @@ export function SiteHeader() {
       {/* Full width: logo at the left edge, button at the right edge. Side
           padding matches the hero text. */}
       <div className="flex h-[var(--header-h)] w-full items-center justify-between gap-4 px-5 sm:px-8 lg:px-10">
-        <Logo href="#top" />
-        <a href={nav.cta.href} className="btn btn--yellow">
+        <Logo href={linkBase || "#top"} />
+        <a href={`${linkBase}${nav.cta.href}`} className="btn btn--yellow">
           {nav.cta.label}
           <ArrowUpRight size={16} className="btn-arrow" aria-hidden="true" />
         </a>
